@@ -55,63 +55,63 @@
           "type": "session",
           "start": "09:30",
           "end": "09:45",
-          "title": "welcome and Opening",
-          "speaker": "Béchir Béjaoui, INSTM"
+          "title": "Welcome and Opening",
+          "speaker": "Mohamed Salah Aziza, General Director, INSTM; Béchir Béjaoui, P. INSTM"
         },
         {
           "id": "s3",
           "type": "session",
           "start": "09:45",
           "end": "10:15",
-          "title": "ABCDryBASIN : objectives",
-          "speaker": "Amin Shaban, LCWE"
+          "title": "Water Resources Management in Tunisia: Challenges and Future Strategies",
+          "speaker": "Aissa Hlaimi, General Director, DGRE"
         },
         {
           "id": "s4",
           "type": "session",
           "start": "10:15",
-          "end": "10:45",
-          "title": "Climate services for drought resilience in the Ichkeul Watershed",
-          "speaker": "Micha Werner, IHE"
+          "end": "11:00",
+          "title": "Climate Services For Drought Resilience",
+          "speaker": "Micha Werner, IHE Delft"
         },
         {
           "id": "s5",
           "type": "break",
-          "start": "10:45",
-          "end": "11:15",
-          "title": "COFFEE BREAK & NETWORKING",
+          "start": "11:00",
+          "end": "11:30",
+          "title": "COFFEE BREAK",
           "speaker": ""
         },
         {
           "id": "s6",
           "type": "session",
-          "start": "11:15",
-          "end": "12:30",
-          "title": "APWRS Platform: Presentation and Interactive Demonstration",
-          "speaker": "Project Team, INSTM"
+          "start": "11:30",
+          "end": "12:00",
+          "title": "ABCDryBASIN Tunisia: Activities and Expected Achievements",
+          "speaker": "Béchir Béjaoui, INSTM"
         },
         {
           "id": "s7",
-          "type": "break",
-          "start": "12:30",
-          "end": "13:45",
-          "title": "LUNCH & NETWORKING",
-          "speaker": ""
+          "type": "session",
+          "start": "12:00",
+          "end": "13:00",
+          "title": "APWRS Digital Platform Application and Interactive Demonstration",
+          "speaker": "Taha Omrani & Maha Smiri, INSTM"
         },
         {
           "id": "s8",
           "type": "session",
-          "start": "13:45",
-          "end": "15:00",
-          "title": "Practical Workshop: Applying Climate Smart Tools to Agricultural Decision-Making",
+          "start": "13:00",
+          "end": "14:00",
+          "title": "Discussion with Farmers: Needs, Expectations and Challenges",
           "speaker": ""
         },
         {
           "id": "s9",
-          "type": "session",
-          "start": "15:00",
-          "end": "16:00",
-          "title": "Discussion with Farmers: Needs, Expectations and Challenges",
+          "type": "break",
+          "start": "14:00",
+          "end": "15:45",
+          "title": "LUNCH",
           "speaker": ""
         }
       ]
@@ -133,23 +133,23 @@
           "type": "session",
           "start": "09:30",
           "end": "10:15",
-          "title": "Startup 1 : pitch",
-          "speaker": ""
+          "title": "AgroNoya Smart Farming: AgriIrrigation Solution",
+          "speaker": "Abdelhak Abbassi, CEO"
         },
         {
           "id": "s12",
           "type": "session",
           "start": "10:15",
           "end": "11:00",
-          "title": "Startup 2 : pitch",
-          "speaker": ""
+          "title": "Feed in Green",
+          "speaker": "Mohamed Ali Tebessi, CEO"
         },
         {
           "id": "s13",
           "type": "break",
           "start": "11:00",
           "end": "11:30",
-          "title": "COFFEE BREAK & NETWORKING",
+          "title": "COFFEE BREAK",
           "speaker": ""
         },
         {
@@ -157,23 +157,23 @@
           "type": "session",
           "start": "11:30",
           "end": "12:15",
-          "title": "Startup 3 pitch",
-          "speaker": ""
+          "title": "Smart For Green",
+          "speaker": "Karim Fathallah, CEO"
         },
         {
           "id": "s15",
           "type": "session",
           "start": "12:15",
           "end": "13:00",
-          "title": "Startup 4 pitch",
-          "speaker": ""
+          "title": "Smart Farm: S.Sensor",
+          "speaker": "Béchir Briki, CEO"
         },
         {
           "id": "s16",
           "type": "break",
           "start": "13:00",
           "end": "14:15",
-          "title": "LUNCH & NETWORKING",
+          "title": "LUNCH",
           "speaker": ""
         },
         {
@@ -181,29 +181,23 @@
           "type": "session",
           "start": "14:15",
           "end": "15:00",
-          "title": "Startup 5 pitch",
+          "title": "Collaborative Discussion and Future Opportunities",
           "speaker": ""
         },
         {
           "id": "s18",
           "type": "session",
           "start": "15:00",
-          "end": "16:00",
-          "title": "Collaborative Discussion and Future Opportunities",
-          "speaker": ""
-        }
-      ]
-    },
-    {
-      "id": "d3",
-      "title": "Day 3: Thursday 16 December 2026",
-      "sessions": [
+          "end": "15:30",
+          "title": "Closing Words",
+          "speaker": "Béchir Béjaoui, INSTM"
+        },
         {
           "id": "s19",
           "type": "session",
-          "start": "09:00",
-          "end": "11:00",
-          "title": "Closed Meeting",
+          "start": "16:00",
+          "end": "17:30",
+          "title": "Internal Meeting",
           "speaker": ""
         }
       ]
