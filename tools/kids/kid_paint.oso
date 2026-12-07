@@ -1,0 +1,2197 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.15.3.0
+# options: -o C:\Users\MSI\AppData\Local\Temp\tmpodyyf2xh.oso -IC:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\cycles\shader
+shader kid_paint
+param	float	X0	0		%read{8,8} %write{2147483647,-1}
+param	float	Y0	0		%read{9,9} %write{2147483647,-1}
+param	point	FL	0.129999995 -0.180000007 0.810000002		%read{663,663} %write{2147483647,-1}
+oparam	color	Col	0 0 0		%read{36,976} %write{21,976}
+oparam	float	Rough	0.649999976		%read{2147483647,-1} %write{18,716}
+global	point	P	%read{1,1} %write{2147483647,-1}
+global	normal	N	%read{3,3} %write{2147483647,-1}
+local	float	___372_s	%read{98,422} %write{97,415}
+local	float	___372_fa	%read{111,484} %write{103,421}
+local	float	___372_fb	%read{122,495} %write{109,427}
+local	float	___372_ba	%read{133,451} %write{118,437}
+local	float	___372_bb	%read{134,452} %write{129,448}
+local	color	___372_c	%read{136,505} %write{132,504}
+local	float	___372_thin	%read{160,478} %write{159,477}
+local	float	___372_thin2	%read{185,503} %write{184,502}
+local	float	___373_n	%read{74,560} %write{63,549}
+local	float	___373_tw	%read{77,563} %write{72,558}
+local	color	___373_c	%read{76,566} %write{73,565}
+local	float	___374_w	%read{704,704} %write{695,695}
+local	float	___374_w2	%read{705,705} %write{702,702}
+local	color	___374_c	%read{709,715} %write{703,714}
+local	point	p	%read{5,710} %write{1,1}
+local	normal	n	%read{215,790} %write{4,4}
+local	float	x	%read{8,416} %write{5,5}
+local	float	y	%read{9,324} %write{6,6}
+local	float	z	%read{19,976} %write{7,7}
+local	float	xr	%read{10,945} %write{8,8}
+local	float	yr	%read{13,787} %write{9,9}
+local	float	ax	%read{52,976} %write{10,10}
+local	float	r	%read{621,727} %write{15,15}
+local	color	SKIN	%read{56,786} %write{16,16}
+local	color	HAIR	%read{732,910} %write{17,17}
+local	float	___375_m	%read{28,30} %write{26,26}
+local	float	___375_mud	%read{34,37} %write{32,32}
+local	int	___380_front	%read{232,264} %write{219,219}
+local	float	___380_ca	%read{223,230} %write{220,220}
+local	float	___380_sa	%read{225,228} %write{221,221}
+local	float	___380_u	%read{266,277} %write{226,226}
+local	float	___380_v	%read{272,296} %write{231,231}
+local	int	___383_frontside	%read{506,582} %write{319,319}
+local	float	___383_bibtop	%read{509,516} %write{507,508}
+local	int	___383_bib	%read{530,584} %write{515,515}
+local	int	___383_strap	%read{532,532} %write{529,529}
+local	int	___386_hat	%read{664,685} %write{662,662}
+local	float	___386_fd	%read{671,681} %write{663,663}
+local	int	___389_face	%read{781,781} %write{758,758}
+local	int	___389_ear	%read{783,783} %write{780,780}
+local	float	___391_ck	%read{810,810} %write{809,809}
+local	int	___392_i	%read{816,910} %write{815,910}
+local	float	___393_ex	%read{816,910} %write{816,910}
+local	float	___393_ez	%read{816,910} %write{816,910}
+local	float	___393_bz	%read{816,910} %write{816,910}
+local	float	___391_zt	%read{917,951} %write{913,913}
+local	float	___391_zb	%read{921,941} %write{916,916}
+local	int	___395_k	%read{957,976} %write{956,976}
+local	float	___396_fx	%read{957,976} %write{957,976}
+local	float	___396_fz	%read{957,976} %write{957,976}
+const	string	$const1	"object"		%read{1,3} %write{2147483647,-1}
+const	string	$const2	"transform"		%read{0,2} %write{2147483647,-1}
+const	string	$const3	"common"		%read{1,3} %write{2147483647,-1}
+temp	normal	$tmp1	%read{4,4} %write{3,3}
+const	int	$const4	0		%read{5,958} %write{2147483647,-1}
+const	int	$const5	1		%read{6,976} %write{2147483647,-1}
+const	int	$const6	2		%read{7,962} %write{2147483647,-1}
+const	string	$const7	"hypot"		%read{11,968} %write{2147483647,-1}
+temp	float	$tmp2	%read{14,14} %write{12,12}
+temp	float	$tmp3	%read{14,14} %write{13,13}
+temp	float	$tmp4	%read{15,15} %write{14,14}
+const	color	$const8	0.959999979 0.660000026 0.5		%read{16,16} %write{2147483647,-1}
+const	color	$const9	0.219999999 0.109999999 0.0500000007		%read{17,17} %write{2147483647,-1}
+const	float	$const10	0.649999976		%read{18,18} %write{2147483647,-1}
+const	float	$const11	-0.694999993		%read{19,19} %write{2147483647,-1}
+temp	int	$tmp5	%read{20,20} %write{19,19}
+const	color	$const12	0.170000002 0.300000012 0.129999995		%read{21,21} %write{2147483647,-1}
+const	float	$const13	0.379999995		%read{22,22} %write{2147483647,-1}
+temp	float	$tmp6	%read{25,25} %write{24,24}
+const	string	$const14	"perlin"		%read{24,711} %write{2147483647,-1}
+const	float	$const15	18		%read{23,23} %write{2147483647,-1}
+temp	point	$tmp7	%read{24,24} %write{23,23}
+const	float	$const16	0.5		%read{25,702} %write{2147483647,-1}
+temp	float	$tmp8	%read{26,26} %write{25,25}
+temp	float	$tmp9	%read{29,29} %write{27,27}
+const	float	$const17	-0.800000012		%read{27,27} %write{2147483647,-1}
+const	float	$const18	-0.949999988		%read{27,27} %write{2147483647,-1}
+temp	float	$tmp10	%read{29,29} %write{28,28}
+const	float	$const19	0.449999988		%read{28,478} %write{2147483647,-1}
+const	float	$const20	0.600000024		%read{28,762} %write{2147483647,-1}
+temp	float	$tmp11	%read{32,32} %write{29,29}
+temp	float	$tmp12	%read{31,31} %write{30,30}
+const	float	$const21	0.680000007		%read{30,30} %write{2147483647,-1}
+const	float	$const22	0.74000001		%read{30,30} %write{2147483647,-1}
+const	float	$const23	0.800000012		%read{31,716} %write{2147483647,-1}
+temp	float	$tmp13	%read{32,32} %write{31,31}
+const	color	$const24	0.239999995 0.150000006 0.0799999982		%read{36,36} %write{2147483647,-1}
+temp	float	$tmp15	%read{36,36} %write{35,35}
+const	float	$const25	0		%read{35,657} %write{2147483647,-1}
+const	float	$const26	1		%read{34,886} %write{2147483647,-1}
+const	string	$const27	"clamp"		%read{33,33} %write{2147483647,-1}
+temp	float	$tmp16	%read{35,35} %write{34,34}
+const	float	$const28	0.400000006		%read{37,705} %write{2147483647,-1}
+temp	int	$tmp17	%read{38,38} %write{37,37}
+const	float	$const29	0.899999976		%read{39,713} %write{2147483647,-1}
+const	float	$const30	-0.935000002		%read{40,40} %write{2147483647,-1}
+temp	int	$tmp18	%read{41,41} %write{40,40}
+const	color	$const31	0.119999997 0.0799999982 0.0500000007		%read{42,42} %write{2147483647,-1}
+temp	int	$tmp19	%read{45,45} %write{44,44}
+temp	int	$tmp20	%read{46,50} %write{45,49}
+const	float	$const32	-0.419999987		%read{47,47} %write{2147483647,-1}
+temp	int	$tmp21	%read{48,48} %write{47,47}
+temp	int	$tmp22	%read{49,49} %write{48,48}
+temp	int	$tmp23	%read{51,55} %write{50,54}
+const	float	$const33	0.234999999		%read{52,52} %write{2147483647,-1}
+temp	int	$tmp24	%read{53,53} %write{52,52}
+temp	int	$tmp25	%read{54,54} %write{53,53}
+const	float	$const34	-0.600000024		%read{57,57} %write{2147483647,-1}
+temp	int	$tmp26	%read{58,58} %write{57,57}
+const	float	$const35	1.45000005		%read{73,73} %write{2147483647,-1}
+const	string	$const36	"denim"		%read{59,545} %write{2147483647,-1}
+temp	float	$tmp27	%read{62,62} %write{61,61}
+const	float	$const37	90		%read{60,546} %write{2147483647,-1}
+temp	point	$tmp28	%read{61,61} %write{60,60}
+temp	float	$tmp29	%read{63,63} %write{62,62}
+temp	float	$tmp30	%read{71,71} %write{70,70}
+temp	float	$tmp31	%read{66,66} %write{64,64}
+temp	float	$tmp32	%read{66,66} %write{65,65}
+temp	float	$tmp33	%read{68,68} %write{66,66}
+temp	float	$tmp34	%read{68,68} %write{67,67}
+temp	float	$tmp35	%read{69,69} %write{68,68}
+const	float	$const38	900		%read{69,555} %write{2147483647,-1}
+temp	float	$tmp36	%read{70,70} %write{69,69}
+temp	float	$tmp37	%read{72,72} %write{71,71}
+const	color	$const39	0.129999995 0.25 0.5		%read{73,559} %write{2147483647,-1}
+const	float	$const40	0.850000024		%read{75,561} %write{2147483647,-1}
+const	float	$const41	0.25		%read{74,633} %write{2147483647,-1}
+temp	float	$tmp39	%read{75,75} %write{74,74}
+temp	float	$tmp40	%read{76,76} %write{75,75}
+const	float	$const42	0.930000007		%read{78,564} %write{2147483647,-1}
+const	float	$const43	0.0700000003		%read{77,594} %write{2147483647,-1}
+temp	float	$tmp41	%read{78,78} %write{77,77}
+temp	float	$tmp42	%read{79,79} %write{78,78}
+temp	int	$tmp43	%read{82,82} %write{81,81}
+temp	int	$tmp44	%read{83,87} %write{82,86}
+const	float	$const44	0.170000002		%read{84,599} %write{2147483647,-1}
+temp	int	$tmp45	%read{85,85} %write{84,84}
+temp	int	$tmp46	%read{86,86} %write{85,85}
+temp	int	$tmp47	%read{88,92} %write{87,91}
+const	float	$const45	0.224999994		%read{89,89} %write{2147483647,-1}
+temp	int	$tmp48	%read{90,90} %write{89,89}
+temp	int	$tmp49	%read{91,91} %write{90,90}
+const	float	$const46	0.699999988		%read{93,666} %write{2147483647,-1}
+temp	float	$tmp50	%read{95,95} %write{93,93}
+const	float	$const47	0.300000012		%read{94,581} %write{2147483647,-1}
+temp	float	$tmp51	%read{95,95} %write{94,94}
+temp	float	$tmp52	%read{104,104} %write{95,95}
+const	float	$const48	1.14999998		%read{132,132} %write{2147483647,-1}
+const	string	$const49	"plaid"		%read{96,414} %write{2147483647,-1}
+const	float	$const50	22		%read{97,415} %write{2147483647,-1}
+temp	float	$tmp53	%read{100,103} %write{98,98}
+const	string	$const51	"mod"		%read{99,423} %write{2147483647,-1}
+temp	float	$tmp54	%read{102,102} %write{101,101}
+temp	float	$tmp55	%read{101,101} %write{100,100}
+temp	float	$tmp56	%read{103,103} %write{102,102}
+temp	float	$tmp57	%read{106,109} %write{104,104}
+temp	float	$tmp58	%read{108,108} %write{107,107}
+temp	float	$tmp59	%read{107,107} %write{106,106}
+temp	float	$tmp60	%read{109,109} %write{108,108}
+const	float	$const52	0.419999987		%read{114,443} %write{2147483647,-1}
+const	string	$const53	"box"		%read{110,491} %write{2147483647,-1}
+temp	int	$tmp61	%read{112,112} %write{111,111}
+temp	int	$tmp62	%read{113,117} %write{112,116}
+temp	int	$tmp63	%read{115,115} %write{114,114}
+temp	int	$tmp64	%read{116,116} %write{115,115}
+temp	int	$tmp65	%read{123,123} %write{122,122}
+temp	int	$tmp66	%read{124,128} %write{123,127}
+temp	int	$tmp67	%read{126,126} %write{125,125}
+temp	int	$tmp68	%read{127,127} %write{126,126}
+const	color	$const54	0.720000029 0.0599999987 0.0500000007		%read{132,450} %write{2147483647,-1}
+const	color	$const55	0.319999993 0.0199999996 0.0299999993		%read{136,454} %write{2147483647,-1}
+const	float	$const56	0.550000012		%read{133,812} %write{2147483647,-1}
+temp	float	$tmp71	%read{135,135} %write{133,133}
+temp	float	$tmp72	%read{135,135} %write{134,134}
+temp	float	$tmp73	%read{136,136} %write{135,135}
+temp	float	$tmp74	%read{159,159} %write{145,146}
+const	float	$const57	0.660000026		%read{138,467} %write{2147483647,-1}
+temp	int	$tmp75	%read{139,139} %write{138,138}
+temp	int	$tmp76	%read{140,144} %write{139,143}
+temp	int	$tmp77	%read{142,142} %write{141,141}
+temp	int	$tmp78	%read{143,143} %write{142,142}
+temp	float	$tmp79	%read{159,159} %write{156,157}
+temp	int	$tmp80	%read{150,150} %write{149,149}
+temp	int	$tmp81	%read{151,155} %write{150,154}
+temp	int	$tmp82	%read{153,153} %write{152,152}
+temp	int	$tmp83	%read{154,154} %write{153,153}
+const	color	$const58	0.850000024 0.800000012 0.699999988		%read{161,479} %write{2147483647,-1}
+temp	float	$tmp85	%read{161,161} %write{160,160}
+temp	float	$tmp86	%read{184,184} %write{170,171}
+const	float	$const59	0.839999974		%read{163,492} %write{2147483647,-1}
+const	float	$const60	0.870000005		%read{166,495} %write{2147483647,-1}
+temp	int	$tmp87	%read{164,164} %write{163,163}
+temp	int	$tmp88	%read{165,169} %write{164,168}
+temp	int	$tmp89	%read{167,167} %write{166,166}
+temp	int	$tmp90	%read{168,168} %write{167,167}
+temp	float	$tmp91	%read{184,184} %write{181,182}
+temp	int	$tmp92	%read{175,175} %write{174,174}
+temp	int	$tmp93	%read{176,180} %write{175,179}
+temp	int	$tmp94	%read{178,178} %write{177,177}
+temp	int	$tmp95	%read{179,179} %write{178,178}
+const	color	$const61	0.100000001 0.119999997 0.25		%read{186,504} %write{2147483647,-1}
+temp	float	$tmp97	%read{186,186} %write{185,185}
+const	float	$const62	-0.0399999991		%read{188,188} %write{2147483647,-1}
+temp	int	$tmp98	%read{189,189} %write{188,188}
+temp	float	$tmp99	%read{193,193} %write{192,192}
+temp	point	$tmp100	%read{192,192} %write{191,191}
+temp	float	$tmp101	%read{194,194} %write{193,193}
+temp	float	$tmp102	%read{202,202} %write{201,201}
+temp	float	$tmp103	%read{197,197} %write{195,195}
+temp	float	$tmp104	%read{197,197} %write{196,196}
+temp	float	$tmp105	%read{199,199} %write{197,197}
+temp	float	$tmp106	%read{199,199} %write{198,198}
+temp	float	$tmp107	%read{200,200} %write{199,199}
+temp	float	$tmp108	%read{201,201} %write{200,200}
+temp	float	$tmp109	%read{203,203} %write{202,202}
+temp	float	$tmp111	%read{206,206} %write{205,205}
+temp	float	$tmp112	%read{207,207} %write{206,206}
+temp	float	$tmp113	%read{209,209} %write{208,208}
+temp	float	$tmp114	%read{210,210} %write{209,209}
+temp	int	$tmp115	%read{213,213} %write{212,212}
+temp	int	$tmp116	%read{214,219} %write{213,218}
+temp	float	$tmp117	%read{216,216} %write{215,215}
+const	float	$const63	-0.200000003		%read{216,216} %write{2147483647,-1}
+temp	int	$tmp118	%read{217,217} %write{216,216}
+temp	int	$tmp119	%read{218,218} %write{217,217}
+const	float	$const64	0.349999994		%read{220,221} %write{2147483647,-1}
+const	float	$const65	0.167999998		%read{222,227} %write{2147483647,-1}
+temp	float	$tmp120	%read{223,223} %write{222,222}
+temp	float	$tmp121	%read{226,226} %write{223,223}
+const	float	$const66	0.462000012		%read{224,755} %write{2147483647,-1}
+temp	float	$tmp122	%read{225,225} %write{224,224}
+temp	float	$tmp123	%read{226,226} %write{225,225}
+temp	float	$tmp124	%read{228,228} %write{227,227}
+temp	float	$tmp125	%read{231,231} %write{228,228}
+temp	float	$tmp126	%read{230,230} %write{229,229}
+temp	float	$tmp127	%read{231,231} %write{230,230}
+temp	int	$tmp128	%read{233,239} %write{232,238}
+temp	float	$tmp129	%read{236,236} %write{235,235}
+const	float	$const67	0.150000006		%read{234,252} %write{2147483647,-1}
+temp	float	$tmp130	%read{235,235} %write{234,234}
+const	float	$const68	0.0419999994		%read{236,872} %write{2147483647,-1}
+temp	int	$tmp131	%read{237,237} %write{236,236}
+temp	int	$tmp132	%read{238,238} %write{237,237}
+temp	int	$tmp133	%read{240,246} %write{239,245}
+temp	float	$tmp134	%read{243,243} %write{242,242}
+const	float	$const69	0.425000012		%read{241,317} %write{2147483647,-1}
+temp	float	$tmp135	%read{242,242} %write{241,241}
+const	float	$const70	0.0500000007		%read{243,243} %write{2147483647,-1}
+temp	int	$tmp136	%read{244,244} %write{243,243}
+temp	int	$tmp137	%read{245,245} %write{244,244}
+const	color	$const71	0.699999988 0.419999987 0.180000007		%read{251,251} %write{2147483647,-1}
+const	float	$const72	0.200000003		%read{249,712} %write{2147483647,-1}
+temp	color	$tmp139	%read{249,249} %write{248,248}
+const	float	$const73	60		%read{247,296} %write{2147483647,-1}
+temp	point	$tmp140	%read{248,248} %write{247,247}
+temp	color	$tmp141	%read{250,250} %write{249,249}
+temp	color	$tmp142	%read{251,251} %write{250,250}
+temp	float	$tmp143	%read{254,254} %write{253,253}
+temp	float	$tmp144	%read{253,253} %write{252,252}
+const	float	$const74	0.0359999985		%read{254,869} %write{2147483647,-1}
+temp	int	$tmp145	%read{255,255} %write{254,254}
+temp	int	$tmp146	%read{256,262} %write{255,261}
+temp	float	$tmp147	%read{259,259} %write{258,258}
+temp	float	$tmp148	%read{258,258} %write{257,257}
+const	float	$const75	0.0439999998		%read{259,259} %write{2147483647,-1}
+temp	int	$tmp149	%read{260,260} %write{259,259}
+temp	int	$tmp150	%read{261,261} %write{260,260}
+const	color	$const76	0.949999988 0.850000024 0.550000012		%read{263,263} %write{2147483647,-1}
+temp	int	$tmp151	%read{265,270} %write{264,269}
+temp	float	$tmp152	%read{267,267} %write{266,266}
+const	float	$const77	0.0450000018		%read{267,267} %write{2147483647,-1}
+temp	int	$tmp153	%read{268,268} %write{267,267}
+temp	int	$tmp154	%read{269,269} %write{268,268}
+temp	int	$tmp155	%read{271,276} %write{270,275}
+temp	float	$tmp156	%read{273,273} %write{272,272}
+const	float	$const78	0.0549999997		%read{273,273} %write{2147483647,-1}
+temp	int	$tmp157	%read{274,274} %write{273,273}
+temp	int	$tmp158	%read{275,275} %write{274,274}
+const	color	$const79	0.75 0.800000012 0.920000017		%read{316,316} %write{2147483647,-1}
+const	color	$const80	0.150000006 0.25 0.600000024		%read{316,316} %write{2147483647,-1}
+temp	float	$tmp161	%read{295,295} %write{292,293}
+temp	float	$tmp162	%read{285,288} %write{283,283}
+temp	float	$tmp163	%read{278,278} %write{277,277}
+const	float	$const81	10		%read{278,297} %write{2147483647,-1}
+temp	float	$tmp164	%read{280,283} %write{278,278}
+temp	float	$tmp165	%read{282,282} %write{281,281}
+temp	float	$tmp166	%read{281,281} %write{280,280}
+temp	float	$tmp167	%read{283,283} %write{282,282}
+temp	int	$tmp168	%read{286,286} %write{285,285}
+temp	int	$tmp169	%read{287,291} %write{286,290}
+temp	int	$tmp170	%read{289,289} %write{288,288}
+temp	int	$tmp171	%read{290,290} %write{289,289}
+temp	float	$tmp172	%read{315,315} %write{295,295}
+temp	float	$tmp173	%read{314,314} %write{311,312}
+temp	float	$tmp174	%read{304,307} %write{302,302}
+temp	float	$tmp175	%read{297,297} %write{296,296}
+temp	float	$tmp176	%read{299,302} %write{297,297}
+temp	float	$tmp177	%read{301,301} %write{300,300}
+temp	float	$tmp178	%read{300,300} %write{299,299}
+temp	float	$tmp179	%read{302,302} %write{301,301}
+temp	int	$tmp180	%read{305,305} %write{304,304}
+temp	int	$tmp181	%read{306,310} %write{305,309}
+temp	int	$tmp182	%read{308,308} %write{307,307}
+temp	int	$tmp183	%read{309,309} %write{308,308}
+temp	float	$tmp184	%read{315,315} %write{314,314}
+temp	float	$tmp185	%read{316,316} %write{315,315}
+temp	int	$tmp186	%read{318,318} %write{317,317}
+const	float	$const82	0.0299999993		%read{319,319} %write{2147483647,-1}
+const	float	$const83	0.189999998		%read{320,320} %write{2147483647,-1}
+temp	int	$tmp187	%read{321,321} %write{320,320}
+temp	float	$tmp188	%read{326,329} %write{324,324}
+temp	float	$tmp189	%read{328,328} %write{327,327}
+temp	float	$tmp190	%read{327,327} %write{326,326}
+temp	float	$tmp191	%read{329,329} %write{328,328}
+temp	float	$tmp192	%read{332,335} %write{330,330}
+temp	float	$tmp193	%read{334,334} %write{333,333}
+temp	float	$tmp194	%read{333,333} %write{332,332}
+temp	float	$tmp195	%read{335,335} %write{334,334}
+temp	int	$tmp196	%read{338,338} %write{337,337}
+temp	int	$tmp197	%read{339,343} %write{338,342}
+temp	int	$tmp198	%read{341,341} %write{340,340}
+temp	int	$tmp199	%read{342,342} %write{341,341}
+temp	int	$tmp200	%read{349,349} %write{348,348}
+temp	int	$tmp201	%read{350,354} %write{349,353}
+temp	int	$tmp202	%read{352,352} %write{351,351}
+temp	int	$tmp203	%read{353,353} %write{352,352}
+temp	float	$tmp206	%read{361,361} %write{359,359}
+temp	float	$tmp207	%read{361,361} %write{360,360}
+temp	float	$tmp208	%read{362,362} %write{361,361}
+temp	float	$tmp209	%read{385,385} %write{371,372}
+temp	int	$tmp210	%read{365,365} %write{364,364}
+temp	int	$tmp211	%read{366,370} %write{365,369}
+temp	int	$tmp212	%read{368,368} %write{367,367}
+temp	int	$tmp213	%read{369,369} %write{368,368}
+temp	float	$tmp214	%read{385,385} %write{382,383}
+temp	int	$tmp215	%read{376,376} %write{375,375}
+temp	int	$tmp216	%read{377,381} %write{376,380}
+temp	int	$tmp217	%read{379,379} %write{378,378}
+temp	int	$tmp218	%read{380,380} %write{379,379}
+temp	float	$tmp220	%read{387,387} %write{386,386}
+temp	float	$tmp221	%read{410,410} %write{396,397}
+temp	int	$tmp222	%read{390,390} %write{389,389}
+temp	int	$tmp223	%read{391,395} %write{390,394}
+temp	int	$tmp224	%read{393,393} %write{392,392}
+temp	int	$tmp225	%read{394,394} %write{393,393}
+temp	float	$tmp226	%read{410,410} %write{407,408}
+temp	int	$tmp227	%read{401,401} %write{400,400}
+temp	int	$tmp228	%read{402,406} %write{401,405}
+temp	int	$tmp229	%read{404,404} %write{403,403}
+temp	int	$tmp230	%read{405,405} %write{404,404}
+temp	float	$tmp232	%read{412,412} %write{411,411}
+temp	float	$tmp233	%read{418,421} %write{416,416}
+temp	float	$tmp234	%read{420,420} %write{419,419}
+temp	float	$tmp235	%read{419,419} %write{418,418}
+temp	float	$tmp236	%read{421,421} %write{420,420}
+temp	float	$tmp237	%read{424,427} %write{422,422}
+temp	float	$tmp238	%read{426,426} %write{425,425}
+temp	float	$tmp239	%read{425,425} %write{424,424}
+temp	float	$tmp240	%read{427,427} %write{426,426}
+temp	int	$tmp241	%read{430,430} %write{429,429}
+temp	int	$tmp242	%read{431,435} %write{430,434}
+temp	int	$tmp243	%read{433,433} %write{432,432}
+temp	int	$tmp244	%read{434,434} %write{433,433}
+temp	int	$tmp245	%read{441,441} %write{440,440}
+temp	int	$tmp246	%read{442,446} %write{441,445}
+temp	int	$tmp247	%read{444,444} %write{443,443}
+temp	int	$tmp248	%read{445,445} %write{444,444}
+temp	float	$tmp251	%read{453,453} %write{451,451}
+temp	float	$tmp252	%read{453,453} %write{452,452}
+temp	float	$tmp253	%read{454,454} %write{453,453}
+temp	float	$tmp254	%read{477,477} %write{463,464}
+temp	int	$tmp255	%read{457,457} %write{456,456}
+temp	int	$tmp256	%read{458,462} %write{457,461}
+temp	int	$tmp257	%read{460,460} %write{459,459}
+temp	int	$tmp258	%read{461,461} %write{460,460}
+temp	float	$tmp259	%read{477,477} %write{474,475}
+temp	int	$tmp260	%read{468,468} %write{467,467}
+temp	int	$tmp261	%read{469,473} %write{468,472}
+temp	int	$tmp262	%read{471,471} %write{470,470}
+temp	int	$tmp263	%read{472,472} %write{471,471}
+temp	float	$tmp265	%read{479,479} %write{478,478}
+temp	float	$tmp266	%read{502,502} %write{488,489}
+temp	int	$tmp267	%read{482,482} %write{481,481}
+temp	int	$tmp268	%read{483,487} %write{482,486}
+temp	int	$tmp269	%read{485,485} %write{484,484}
+temp	int	$tmp270	%read{486,486} %write{485,485}
+temp	float	$tmp271	%read{502,502} %write{499,500}
+temp	int	$tmp272	%read{493,493} %write{492,492}
+temp	int	$tmp273	%read{494,498} %write{493,497}
+temp	int	$tmp274	%read{496,496} %write{495,495}
+temp	int	$tmp275	%read{497,497} %write{496,496}
+temp	float	$tmp277	%read{504,504} %write{503,503}
+const	float	$const84	0.215000004		%read{507,634} %write{2147483647,-1}
+const	float	$const85	0.119999997		%read{508,508} %write{2147483647,-1}
+temp	int	$tmp278	%read{510,510} %write{509,509}
+temp	int	$tmp279	%read{511,515} %write{510,514}
+const	float	$const86	0.165000007		%read{512,512} %write{2147483647,-1}
+temp	int	$tmp280	%read{513,513} %write{512,512}
+temp	int	$tmp281	%read{514,514} %write{513,513}
+temp	int	$tmp282	%read{517,517} %write{516,516}
+temp	int	$tmp283	%read{518,522} %write{517,521}
+const	float	$const87	0.405000001		%read{519,519} %write{2147483647,-1}
+temp	int	$tmp284	%read{520,520} %write{519,519}
+temp	int	$tmp285	%read{521,521} %write{520,520}
+temp	int	$tmp286	%read{523,529} %write{522,528}
+temp	float	$tmp287	%read{526,526} %write{525,525}
+const	float	$const88	0.100000001		%read{524,569} %write{2147483647,-1}
+temp	float	$tmp288	%read{525,525} %write{524,524}
+const	float	$const89	0.0240000002		%read{526,526} %write{2147483647,-1}
+temp	int	$tmp289	%read{527,527} %write{526,526}
+temp	int	$tmp290	%read{528,528} %write{527,527}
+temp	int	$tmp291	%read{531,534} %write{530,533}
+temp	int	$tmp292	%read{533,533} %write{532,532}
+temp	int	$tmp293	%read{535,544} %write{534,543}
+const	float	$const90	0.0199999996		%read{536,536} %write{2147483647,-1}
+temp	int	$tmp294	%read{537,537} %write{536,536}
+temp	int	$tmp295	%read{538,542} %write{537,541}
+const	float	$const91	0.219999999		%read{539,539} %write{2147483647,-1}
+temp	int	$tmp296	%read{540,540} %write{539,539}
+temp	int	$tmp297	%read{541,541} %write{540,540}
+temp	int	$tmp298	%read{543,543} %write{542,542}
+temp	float	$tmp299	%read{548,548} %write{547,547}
+temp	point	$tmp300	%read{547,547} %write{546,546}
+temp	float	$tmp301	%read{549,549} %write{548,548}
+temp	float	$tmp302	%read{557,557} %write{556,556}
+temp	float	$tmp303	%read{552,552} %write{550,550}
+temp	float	$tmp304	%read{552,552} %write{551,551}
+temp	float	$tmp305	%read{554,554} %write{552,552}
+temp	float	$tmp306	%read{554,554} %write{553,553}
+temp	float	$tmp307	%read{555,555} %write{554,554}
+temp	float	$tmp308	%read{556,556} %write{555,555}
+temp	float	$tmp309	%read{558,558} %write{557,557}
+temp	float	$tmp311	%read{561,561} %write{560,560}
+temp	float	$tmp312	%read{562,562} %write{561,561}
+temp	float	$tmp313	%read{564,564} %write{563,563}
+temp	float	$tmp314	%read{565,565} %write{564,564}
+temp	int	$tmp315	%read{568,579} %write{567,578}
+temp	float	$tmp316	%read{576,576} %write{575,575}
+temp	float	$tmp317	%read{572,572} %write{569,569}
+temp	float	$tmp318	%read{573,573} %write{570,570}
+temp	float	$tmp319	%read{574,574} %write{572,572}
+temp	float	$tmp320	%read{574,574} %write{573,573}
+temp	float	$tmp321	%read{575,575} %write{574,574}
+const	float	$const92	0.0160000008		%read{576,576} %write{2147483647,-1}
+temp	int	$tmp322	%read{577,577} %write{576,576}
+temp	int	$tmp323	%read{578,578} %write{577,577}
+const	color	$const93	0.949999988 0.720000029 0.25		%read{580,580} %write{2147483647,-1}
+temp	int	$tmp324	%read{583,586} %write{582,585}
+temp	int	$tmp325	%read{585,585} %write{584,584}
+temp	int	$tmp326	%read{587,592} %write{586,591}
+temp	float	$tmp327	%read{589,589} %write{588,588}
+temp	int	$tmp328	%read{590,590} %write{589,589}
+temp	int	$tmp329	%read{591,591} %write{590,590}
+temp	int	$tmp330	%read{593,597} %write{592,596}
+temp	int	$tmp331	%read{595,595} %write{594,594}
+temp	int	$tmp332	%read{596,596} %write{595,595}
+temp	int	$tmp333	%read{598,602} %write{597,601}
+temp	int	$tmp334	%read{600,600} %write{599,599}
+temp	int	$tmp335	%read{601,601} %write{600,600}
+temp	int	$tmp336	%read{603,613} %write{602,612}
+temp	float	$tmp337	%read{605,605} %write{604,604}
+const	float	$const94	0.064000003		%read{605,605} %write{2147483647,-1}
+temp	int	$tmp338	%read{606,606} %write{605,605}
+temp	int	$tmp339	%read{607,611} %write{606,610}
+const	float	$const95	0.0759999976		%read{608,608} %write{2147483647,-1}
+temp	int	$tmp340	%read{609,609} %write{608,608}
+temp	int	$tmp341	%read{610,610} %write{609,609}
+temp	int	$tmp342	%read{612,612} %write{611,611}
+const	color	$const96	0.899999976 0.620000005 0.25		%read{614,614} %write{2147483647,-1}
+const	float	$const97	0.735000014		%read{615,615} %write{2147483647,-1}
+temp	int	$tmp343	%read{616,616} %write{615,615}
+temp	int	$tmp344	%read{617,626} %write{616,625}
+const	float	$const98	0.579999983		%read{618,744} %write{2147483647,-1}
+temp	int	$tmp345	%read{619,619} %write{618,618}
+temp	int	$tmp346	%read{620,624} %write{619,623}
+const	float	$const99	0.254999995		%read{621,621} %write{2147483647,-1}
+temp	int	$tmp347	%read{622,622} %write{621,621}
+temp	int	$tmp348	%read{623,623} %write{622,622}
+temp	int	$tmp349	%read{625,625} %write{624,624}
+temp	int	$tmp350	%read{627,647} %write{626,646}
+temp	int	$tmp351	%read{629,629} %write{628,628}
+temp	int	$tmp352	%read{630,638} %write{629,637}
+temp	float	$tmp353	%read{635,635} %write{633,634}
+temp	int	$tmp354	%read{632,632} %write{631,631}
+temp	int	$tmp355	%read{636,636} %write{635,635}
+temp	int	$tmp356	%read{637,637} %write{636,636}
+temp	int	$tmp357	%read{639,645} %write{638,644}
+temp	float	$tmp358	%read{642,642} %write{641,641}
+temp	float	$tmp359	%read{641,641} %write{640,640}
+temp	int	$tmp360	%read{643,643} %write{642,642}
+temp	int	$tmp361	%read{644,644} %write{643,643}
+temp	int	$tmp362	%read{646,646} %write{645,645}
+temp	int	$tmp363	%read{648,662} %write{647,661}
+const	float	$const100	0.639999986		%read{649,649} %write{2147483647,-1}
+temp	int	$tmp364	%read{650,650} %write{649,649}
+temp	int	$tmp365	%read{651,655} %write{650,654}
+const	float	$const101	0.197999999		%read{652,652} %write{2147483647,-1}
+temp	int	$tmp366	%read{653,653} %write{652,652}
+temp	int	$tmp367	%read{654,654} %write{653,653}
+temp	int	$tmp368	%read{656,660} %write{655,659}
+temp	int	$tmp369	%read{658,658} %write{657,657}
+temp	int	$tmp370	%read{659,659} %write{658,658}
+temp	int	$tmp371	%read{661,661} %write{660,660}
+temp	int	$tmp372	%read{665,669} %write{664,668}
+temp	int	$tmp373	%read{667,667} %write{666,666}
+temp	int	$tmp374	%read{668,668} %write{667,667}
+temp	int	$tmp375	%read{670,674} %write{669,673}
+const	float	$const102	0.0850000009		%read{671,671} %write{2147483647,-1}
+temp	int	$tmp376	%read{672,672} %write{671,671}
+temp	int	$tmp377	%read{673,673} %write{672,672}
+temp	int	$tmp378	%read{675,679} %write{674,678}
+temp	int	$tmp379	%read{677,677} %write{676,676}
+temp	int	$tmp380	%read{678,678} %write{677,677}
+const	color	$const103	0.970000029 0.970000029 0.930000007		%read{680,680} %write{2147483647,-1}
+const	float	$const104	0.0260000005		%read{681,836} %write{2147483647,-1}
+temp	int	$tmp381	%read{682,682} %write{681,681}
+const	color	$const105	0.980000019 0.720000029 0.100000001		%read{683,683} %write{2147483647,-1}
+const	string	$const106	"straw"		%read{686,686} %write{2147483647,-1}
+temp	float	$tmp382	%read{694,694} %write{693,693}
+temp	float	$tmp383	%read{688,688} %write{687,687}
+const	float	$const107	520		%read{688,688} %write{2147483647,-1}
+temp	float	$tmp384	%read{692,692} %write{688,688}
+temp	float	$tmp385	%read{691,691} %write{690,690}
+const	float	$const108	40		%read{689,689} %write{2147483647,-1}
+temp	point	$tmp386	%read{690,690} %write{689,689}
+const	float	$const109	3		%read{691,911} %write{2147483647,-1}
+temp	float	$tmp387	%read{692,692} %write{691,691}
+temp	float	$tmp388	%read{693,693} %write{692,692}
+temp	float	$tmp389	%read{695,695} %write{694,694}
+temp	float	$tmp390	%read{701,701} %write{700,700}
+temp	float	$tmp391	%read{699,699} %write{698,698}
+temp	float	$tmp392	%read{698,698} %write{696,696}
+temp	float	$tmp393	%read{698,698} %write{697,697}
+const	float	$const110	140		%read{699,699} %write{2147483647,-1}
+temp	float	$tmp394	%read{700,700} %write{699,699}
+temp	float	$tmp395	%read{702,702} %write{701,701}
+const	color	$const111	0.850000024 0.660000026 0.300000012		%read{703,703} %write{2147483647,-1}
+const	float	$const112	0.819999993		%read{708,708} %write{2147483647,-1}
+const	float	$const113	0.180000007		%read{704,704} %write{2147483647,-1}
+temp	float	$tmp396	%read{707,707} %write{704,704}
+temp	float	$tmp397	%read{706,706} %write{705,705}
+temp	float	$tmp398	%read{707,707} %write{706,706}
+temp	float	$tmp399	%read{708,708} %write{707,707}
+temp	float	$tmp400	%read{709,709} %write{708,708}
+temp	color	$tmp401	%read{712,712} %write{711,711}
+const	float	$const114	25		%read{710,710} %write{2147483647,-1}
+temp	point	$tmp402	%read{711,711} %write{710,710}
+temp	color	$tmp403	%read{713,713} %write{712,712}
+temp	color	$tmp404	%read{714,714} %write{713,713}
+const	float	$const115	0.790000021		%read{717,717} %write{2147483647,-1}
+temp	int	$tmp405	%read{718,718} %write{717,717}
+temp	int	$tmp406	%read{719,725} %write{718,724}
+temp	float	$tmp407	%read{722,722} %write{721,721}
+temp	float	$tmp408	%read{721,721} %write{720,720}
+temp	int	$tmp409	%read{723,723} %write{722,722}
+temp	int	$tmp410	%read{724,724} %write{723,723}
+temp	int	$tmp411	%read{726,730} %write{725,729}
+const	float	$const116	0.245000005		%read{727,727} %write{2147483647,-1}
+temp	int	$tmp412	%read{728,728} %write{727,727}
+temp	int	$tmp413	%read{729,729} %write{728,728}
+const	color	$const117	0.159999996 0.319999993 0.579999983		%read{731,731} %write{2147483647,-1}
+const	float	$const118	-0.0700000003		%read{733,733} %write{2147483647,-1}
+temp	int	$tmp414	%read{734,734} %write{733,733}
+temp	int	$tmp415	%read{735,742} %write{734,741}
+const	float	$const119	0.621999979		%read{738,738} %write{2147483647,-1}
+const	float	$const120	1.20000005		%read{736,736} %write{2147483647,-1}
+temp	float	$tmp416	%read{737,737} %write{736,736}
+temp	float	$tmp417	%read{738,738} %write{737,737}
+temp	float	$tmp418	%read{739,739} %write{738,738}
+temp	int	$tmp419	%read{740,740} %write{739,739}
+temp	int	$tmp420	%read{741,741} %write{740,740}
+temp	int	$tmp421	%read{743,753} %write{742,752}
+temp	int	$tmp422	%read{745,745} %write{744,744}
+temp	int	$tmp423	%read{746,751} %write{745,750}
+temp	float	$tmp424	%read{748,748} %write{747,747}
+temp	int	$tmp425	%read{749,749} %write{748,748}
+temp	int	$tmp426	%read{750,750} %write{749,749}
+temp	int	$tmp427	%read{752,752} %write{751,751}
+temp	int	$tmp428	%read{754,758} %write{753,757}
+temp	int	$tmp429	%read{756,756} %write{755,755}
+temp	int	$tmp430	%read{757,757} %write{756,756}
+const	float	$const121	0.159999996		%read{759,759} %write{2147483647,-1}
+temp	int	$tmp431	%read{760,760} %write{759,759}
+temp	int	$tmp432	%read{761,765} %write{760,764}
+temp	int	$tmp433	%read{763,763} %write{762,762}
+temp	int	$tmp434	%read{764,764} %write{763,763}
+temp	int	$tmp435	%read{766,770} %write{765,769}
+const	float	$const122	0.465000004		%read{767,767} %write{2147483647,-1}
+temp	int	$tmp436	%read{768,768} %write{767,767}
+temp	int	$tmp437	%read{769,769} %write{768,768}
+temp	int	$tmp438	%read{771,775} %write{770,774}
+const	float	$const123	-0.0599999987		%read{772,772} %write{2147483647,-1}
+temp	int	$tmp439	%read{773,773} %write{772,772}
+temp	int	$tmp440	%read{774,774} %write{773,773}
+temp	int	$tmp441	%read{776,780} %write{775,779}
+const	float	$const124	0.109999999		%read{777,777} %write{2147483647,-1}
+temp	int	$tmp442	%read{778,778} %write{777,777}
+temp	int	$tmp443	%read{779,779} %write{778,778}
+temp	int	$tmp444	%read{782,785} %write{781,784}
+temp	int	$tmp445	%read{784,784} %write{783,783}
+const	float	$const125	-0.0500000007		%read{787,787} %write{2147483647,-1}
+temp	int	$tmp446	%read{788,788} %write{787,787}
+temp	int	$tmp447	%read{789,794} %write{788,793}
+temp	float	$tmp448	%read{791,791} %write{790,790}
+const	float	$const126	-0.150000006		%read{791,791} %write{2147483647,-1}
+temp	int	$tmp449	%read{792,792} %write{791,791}
+temp	int	$tmp450	%read{793,793} %write{792,792}
+temp	float	$tmp451	%read{809,809} %write{801,801}
+const	float	$const127	0.115000002		%read{795,802} %write{2147483647,-1}
+temp	float	$tmp452	%read{798,798} %write{795,795}
+const	float	$const128	0.488000005		%read{796,803} %write{2147483647,-1}
+temp	float	$tmp453	%read{799,799} %write{796,796}
+temp	float	$tmp454	%read{800,800} %write{798,798}
+temp	float	$tmp455	%read{800,800} %write{799,799}
+temp	float	$tmp456	%read{801,801} %write{800,800}
+temp	float	$tmp457	%read{809,809} %write{808,808}
+temp	float	$tmp458	%read{805,805} %write{802,802}
+temp	float	$tmp459	%read{806,806} %write{803,803}
+temp	float	$tmp460	%read{807,807} %write{805,805}
+temp	float	$tmp461	%read{807,807} %write{806,806}
+temp	float	$tmp462	%read{808,808} %write{807,807}
+const	color	$const129	0.970000029 0.449999988 0.419999987		%read{813,813} %write{2147483647,-1}
+temp	float	$tmp464	%read{811,811} %write{810,810}
+const	float	$const130	0.00999999978		%read{810,810} %write{2147483647,-1}
+const	float	$const131	0.0399999991		%read{810,810} %write{2147483647,-1}
+temp	float	$tmp465	%read{812,812} %write{811,811}
+temp	float	$tmp466	%read{813,813} %write{812,812}
+const	int	$const132	-1		%read{815,815} %write{2147483647,-1}
+temp	int	$tmp467	%read{816,910} %write{816,910}
+temp	int	$tmp468	%read{814,910} %write{815,910}
+const	float	$const133	0.0939999968		%read{819,819} %write{2147483647,-1}
+temp	float	$tmp469	%read{816,910} %write{816,910}
+temp	float	$tmp470	%read{816,910} %write{816,910}
+const	float	$const134	0.555999994		%read{821,821} %write{2147483647,-1}
+temp	float	$tmp471	%read{816,910} %write{816,910}
+const	string	$const135	"ell"		%read{822,878} %write{2147483647,-1}
+temp	float	$tmp472	%read{816,910} %write{816,910}
+temp	float	$tmp473	%read{816,910} %write{816,910}
+temp	float	$tmp474	%read{816,910} %write{816,910}
+temp	float	$tmp475	%read{816,910} %write{816,910}
+temp	float	$tmp476	%read{816,910} %write{816,910}
+temp	float	$tmp477	%read{816,910} %write{816,910}
+temp	int	$tmp478	%read{816,910} %write{816,910}
+const	color	$const136	0.980000019 0.980000019 0.970000029		%read{832,832} %write{2147483647,-1}
+temp	float	$tmp479	%read{816,910} %write{816,910}
+const	float	$const137	0.00400000019		%read{833,845} %write{2147483647,-1}
+temp	float	$tmp480	%read{816,910} %write{816,910}
+const	float	$const138	0.0329999998		%read{839,839} %write{2147483647,-1}
+temp	float	$tmp481	%read{816,910} %write{816,910}
+temp	float	$tmp482	%read{816,910} %write{816,910}
+temp	float	$tmp483	%read{816,910} %write{816,910}
+temp	float	$tmp484	%read{816,910} %write{816,910}
+temp	float	$tmp485	%read{816,910} %write{816,910}
+temp	float	$tmp486	%read{816,910} %write{816,910}
+temp	int	$tmp487	%read{816,910} %write{816,910}
+const	color	$const139	0.360000014 0.200000003 0.0799999982		%read{844,844} %write{2147483647,-1}
+temp	float	$tmp488	%read{816,910} %write{816,910}
+temp	float	$tmp489	%read{816,910} %write{816,910}
+const	float	$const140	0.0170000009		%read{848,848} %write{2147483647,-1}
+const	float	$const141	0.0219999999		%read{851,946} %write{2147483647,-1}
+temp	float	$tmp490	%read{816,910} %write{816,910}
+temp	float	$tmp491	%read{816,910} %write{816,910}
+temp	float	$tmp492	%read{816,910} %write{816,910}
+temp	float	$tmp493	%read{816,910} %write{816,910}
+temp	float	$tmp494	%read{816,910} %write{816,910}
+temp	float	$tmp495	%read{816,910} %write{816,910}
+temp	int	$tmp496	%read{816,910} %write{816,910}
+const	color	$const142	0.0399999991 0.0299999993 0.0199999996		%read{856,856} %write{2147483647,-1}
+temp	float	$tmp497	%read{816,910} %write{816,910}
+const	float	$const143	0.00899999961		%read{857,857} %write{2147483647,-1}
+temp	float	$tmp498	%read{816,910} %write{816,910}
+const	float	$const144	0.0120000001		%read{858,858} %write{2147483647,-1}
+temp	float	$tmp499	%read{816,910} %write{816,910}
+temp	float	$tmp500	%read{816,910} %write{816,910}
+temp	float	$tmp501	%read{816,910} %write{816,910}
+temp	float	$tmp502	%read{816,910} %write{816,910}
+const	float	$const145	0.00800000038		%read{864,941} %write{2147483647,-1}
+temp	int	$tmp503	%read{816,910} %write{816,910}
+const	color	$const146	1 1 1		%read{866,866} %write{2147483647,-1}
+temp	float	$tmp504	%read{816,910} %write{816,910}
+temp	float	$tmp505	%read{816,910} %write{816,910}
+temp	float	$tmp506	%read{816,910} %write{816,910}
+temp	float	$tmp507	%read{816,910} %write{816,910}
+temp	float	$tmp508	%read{816,910} %write{816,910}
+temp	float	$tmp509	%read{816,910} %write{816,910}
+temp	float	$tmp510	%read{816,910} %write{816,910}
+temp	int	$tmp511	%read{816,910} %write{816,910}
+temp	int	$tmp512	%read{816,910} %write{816,910}
+temp	float	$tmp513	%read{816,910} %write{816,910}
+const	float	$const147	0.0410000011		%read{880,880} %write{2147483647,-1}
+const	float	$const148	0.0469999984		%read{883,928} %write{2147483647,-1}
+temp	float	$tmp514	%read{816,910} %write{816,910}
+temp	float	$tmp515	%read{816,910} %write{816,910}
+temp	float	$tmp516	%read{816,910} %write{816,910}
+temp	float	$tmp517	%read{816,910} %write{816,910}
+temp	float	$tmp518	%read{816,910} %write{816,910}
+temp	float	$tmp519	%read{816,910} %write{816,910}
+temp	int	$tmp520	%read{816,910} %write{816,910}
+temp	int	$tmp521	%read{816,910} %write{816,910}
+temp	int	$tmp522	%read{816,910} %write{816,910}
+const	float	$const149	-0.00999999978		%read{891,891} %write{2147483647,-1}
+temp	int	$tmp523	%read{816,910} %write{816,910}
+temp	int	$tmp524	%read{816,910} %write{816,910}
+const	color	$const150	0.100000001 0.0500000007 0.0299999993		%read{895,895} %write{2147483647,-1}
+const	float	$const151	0.601999998		%read{898,898} %write{2147483647,-1}
+const	float	$const152	6		%read{896,896} %write{2147483647,-1}
+temp	float	$tmp525	%read{816,910} %write{816,910}
+temp	float	$tmp526	%read{816,910} %write{816,910}
+temp	float	$tmp527	%read{816,910} %write{816,910}
+const	float	$const153	0.0379999988		%read{900,900} %write{2147483647,-1}
+temp	int	$tmp528	%read{816,910} %write{816,910}
+temp	int	$tmp529	%read{816,910} %write{816,910}
+temp	float	$tmp530	%read{816,910} %write{816,910}
+temp	float	$tmp531	%read{816,910} %write{816,910}
+const	float	$const154	0.00650000013		%read{905,905} %write{2147483647,-1}
+temp	int	$tmp532	%read{816,910} %write{816,910}
+temp	int	$tmp533	%read{816,910} %write{816,910}
+const	float	$const155	0.456		%read{913,913} %write{2147483647,-1}
+temp	float	$tmp534	%read{912,912} %write{911,911}
+temp	float	$tmp535	%read{913,913} %write{912,912}
+const	float	$const156	0.433999985		%read{916,916} %write{2147483647,-1}
+const	float	$const157	14		%read{914,914} %write{2147483647,-1}
+temp	float	$tmp536	%read{915,915} %write{914,914}
+temp	float	$tmp537	%read{916,916} %write{915,915}
+const	float	$const158	0.00300000003		%read{917,921} %write{2147483647,-1}
+temp	float	$tmp538	%read{918,918} %write{917,917}
+temp	int	$tmp539	%read{919,919} %write{918,918}
+temp	int	$tmp540	%read{920,925} %write{919,924}
+temp	float	$tmp541	%read{922,922} %write{921,921}
+temp	int	$tmp542	%read{923,923} %write{922,922}
+temp	int	$tmp543	%read{924,924} %write{923,923}
+temp	int	$tmp544	%read{926,931} %write{925,930}
+temp	float	$tmp545	%read{928,928} %write{927,927}
+temp	int	$tmp546	%read{929,929} %write{928,928}
+temp	int	$tmp547	%read{930,930} %write{929,929}
+const	color	$const159	0.400000006 0.0799999982 0.0799999982		%read{932,932} %write{2147483647,-1}
+temp	int	$tmp548	%read{934,934} %write{933,933}
+temp	int	$tmp549	%read{935,939} %write{934,938}
+temp	int	$tmp550	%read{937,937} %write{936,936}
+temp	int	$tmp551	%read{938,938} %write{937,937}
+const	color	$const160	0.550000012 0.119999997 0.119999997		%read{940,940} %write{2147483647,-1}
+temp	float	$tmp552	%read{942,942} %write{941,941}
+temp	int	$tmp553	%read{943,943} %write{942,942}
+temp	int	$tmp554	%read{944,949} %write{943,948}
+temp	float	$tmp555	%read{946,946} %write{945,945}
+temp	int	$tmp556	%read{947,947} %write{946,946}
+temp	int	$tmp557	%read{948,948} %write{947,947}
+const	color	$const161	0.930000007 0.479999989 0.479999989		%read{950,950} %write{2147483647,-1}
+const	float	$const162	0.00600000005		%read{951,964} %write{2147483647,-1}
+temp	float	$tmp558	%read{952,952} %write{951,951}
+temp	int	$tmp559	%read{953,953} %write{952,952}
+const	color	$const163	0.980000019 0.970000029 0.939999998		%read{954,954} %write{2147483647,-1}
+const	int	$const164	3		%read{957,957} %write{2147483647,-1}
+temp	int	$tmp560	%read{957,976} %write{957,976}
+temp	int	$tmp561	%read{955,976} %write{956,976}
+const	float	$const165	0.0599999987		%read{961,961} %write{2147483647,-1}
+const	float	$const166	0.0179999992		%read{960,960} %write{2147483647,-1}
+temp	float	$tmp562	%read{957,976} %write{957,976}
+temp	float	$tmp563	%read{957,976} %write{957,976}
+const	float	$const167	0.508000016		%read{965,965} %write{2147483647,-1}
+temp	int	$tmp564	%read{957,976} %write{957,976}
+temp	float	$tmp565	%read{957,976} %write{957,976}
+temp	float	$tmp566	%read{957,976} %write{957,976}
+temp	float	$tmp567	%read{957,976} %write{957,976}
+temp	float	$tmp568	%read{957,976} %write{957,976}
+temp	float	$tmp569	%read{957,976} %write{957,976}
+temp	float	$tmp570	%read{957,976} %write{957,976}
+temp	float	$tmp571	%read{957,976} %write{957,976}
+temp	float	$tmp572	%read{957,976} %write{957,976}
+const	float	$const168	0.00449999981		%read{973,973} %write{2147483647,-1}
+temp	int	$tmp573	%read{957,976} %write{957,976}
+const	color	$const169	0.699999988 0.400000006 0.25		%read{975,975} %write{2147483647,-1}
+const	float	$const170	0.75		%read{975,975} %write{2147483647,-1}
+code ___main___
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:50
+#     normal n = normalize(transform("object", N));
+	functioncall	$const2 2 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{50} %argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:263
+# point  transform (string to, point p)  { return transform("common",to,p); }
+	transform	p $const3 $const1 P 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{263} %argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:51
+#     float x = p[0], y = p[1], z = p[2];
+	functioncall	$const2 4 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{51} %argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:261
+# normal transform (string to, normal p) { return transform("common",to,p); }
+	transformn	$tmp1 $const3 $const1 N 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{261} %argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:51
+#     float x = p[0], y = p[1], z = p[2];
+	normalize	n $tmp1 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{51} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:52
+#     float xr = x - X0, yr = y - Y0;
+	compref		x p $const4 	%line{52} %argrw{"wrr"}
+	compref		y p $const5 	%argrw{"wrr"}
+	compref		z p $const6 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:53
+#     float ax = fabs(xr);
+	sub		xr x X0 	%line{53} %argrw{"wrr"}
+	sub		yr y Y0 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:54
+#     float r = hypot(xr, yr);
+	fabs		ax xr 	%line{54} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:55
+# 
+	functioncall	$const7 16 	%line{55} %argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:101
+# float hypot (float a, float b) { return sqrt (a*a + b*b); }
+	mul		$tmp2 xr xr 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{101} %argrw{"wrr"}
+	mul		$tmp3 yr yr 	%argrw{"wrr"}
+	add		$tmp4 $tmp2 $tmp3 	%argrw{"wrr"}
+	sqrt		r $tmp4 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:57
+#     color HAIR = color(0.22, 0.11, 0.05);
+	assign		SKIN $const8 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{57} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:58
+#     Rough = 0.65;
+	assign		HAIR $const9 	%line{58} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:59
+# 
+	assign		Rough $const10 	%line{59} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:61
+#         Col = color(0.17, 0.30, 0.13);
+	lt		$tmp5 z $const11 	%line{61} %argrw{"wrr"}
+	if		$tmp5 44 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:62
+#         Rough = 0.38;
+	assign		Col $const12 	%line{62} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:63
+#         float m = noise("perlin", p * 18.0) * 0.5 + 0.5;
+	assign		Rough $const13 	%line{63} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:64
+#         float mud = smoothstep(-0.80, -0.95, z) * smoothstep(0.45, 0.6, m) + smoothstep(0.68, 0.74, m) * 0.8;
+	mul		$tmp7 p $const15 	%line{64} %argrw{"wrr"}
+	noise		$tmp6 $const14 $tmp7 	%argrw{"wrr"}
+	mul		$tmp8 $tmp6 $const16 	%argrw{"wrr"}
+	add		___375_m $tmp8 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:65
+#         Col = mix(Col, color(0.24, 0.15, 0.08), clamp(mud, 0.0, 1.0));
+	smoothstep	$tmp9 $const17 $const18 z 	%line{65} %argrw{"wrrr"}
+	smoothstep	$tmp10 $const19 $const20 ___375_m 	%argrw{"wrrr"}
+	mul		$tmp11 $tmp9 $tmp10 	%argrw{"wrr"}
+	smoothstep	$tmp12 $const21 $const22 ___375_m 	%argrw{"wrrr"}
+	mul		$tmp13 $tmp12 $const23 	%argrw{"wrr"}
+	add		___375_mud $tmp11 $tmp13 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:66
+#         if (mud > 0.4) Rough = 0.9;
+	functioncall	$const27 36 	%line{66} %argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:141
+# float  clamp (float x, float minval, float maxval) { return max(min(x,maxval),minval); }
+	min		$tmp16 ___375_mud $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{141} %argrw{"wrr"}
+	max		$tmp15 $tmp16 $const25 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:66
+#         if (mud > 0.4) Rough = 0.9;
+	mix		Col Col $const24 $tmp15 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{66} %argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:67
+#         if (z < -0.935) { Col = color(0.12, 0.08, 0.05); Rough = 0.9; }
+	gt		$tmp17 ___375_mud $const28 	%line{67} %argrw{"wrr"}
+	if		$tmp17 40 40 	%argrw{"r"}
+	assign		Rough $const29 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:68
+#     }
+	lt		$tmp18 z $const30 	%line{68} %argrw{"wrr"}
+	if		$tmp18 44 44 	%argrw{"r"}
+	assign		Col $const31 	%argrw{"wr"}
+	assign		Rough $const29 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:70
+#         Col = SKIN;
+	lt		$tmp19 z $const25 	%line{70} %argrw{"wrr"}
+	neq		$tmp20 $tmp19 $const4 	%argrw{"wrr"}
+	if		$tmp20 50 50 	%argrw{"r"}
+	gt		$tmp21 z $const32 	%argrw{"wrr"}
+	neq		$tmp22 $tmp21 $const4 	%argrw{"wrr"}
+	assign		$tmp20 $tmp22 	%argrw{"wr"}
+	neq		$tmp23 $tmp20 $const4 	%argrw{"wrr"}
+	if		$tmp23 55 55 	%argrw{"r"}
+	gt		$tmp24 ax $const33 	%argrw{"wrr"}
+	neq		$tmp25 $tmp24 $const4 	%argrw{"wrr"}
+	assign		$tmp23 $tmp25 	%argrw{"wr"}
+	if		$tmp23 57 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:71
+#     }
+	assign		Col SKIN 	%line{71} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:73
+#         Col = denim(p, 1.45);
+	lt		$tmp26 z $const34 	%line{73} %argrw{"wrr"}
+	if		$tmp26 81 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:74
+#     }
+	functioncall	$const36 81 	%line{74} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:26
+#     float tw = sin((p[0] + p[1] + p[2]) * 900.0) * 0.5 + 0.5;    // diagonal twill
+	mul		$tmp28 p $const37 	%line{26} %argrw{"wrr"}
+	noise		$tmp27 $const14 $tmp28 	%argrw{"wrr"}
+	mul		$tmp29 $tmp27 $const16 	%argrw{"wrr"}
+	add		___373_n $tmp29 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:27
+#     color c = color(0.13, 0.25, 0.50) * light;
+	compref		$tmp31 p $const4 	%line{27} %argrw{"wrr"}
+	compref		$tmp32 p $const5 	%argrw{"wrr"}
+	add		$tmp33 $tmp31 $tmp32 	%argrw{"wrr"}
+	compref		$tmp34 p $const6 	%argrw{"wrr"}
+	add		$tmp35 $tmp33 $tmp34 	%argrw{"wrr"}
+	mul		$tmp36 $tmp35 $const38 	%argrw{"wrr"}
+	sin		$tmp30 $tmp36 	%argrw{"wr"}
+	mul		$tmp37 $tmp30 $const16 	%argrw{"wrr"}
+	add		___373_tw $tmp37 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:28
+#     c *= 0.85 + 0.25 * n;
+	mul		___373_c $const39 $const35 	%line{28} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:29
+#     c *= 0.93 + 0.07 * tw;
+	mul		$tmp39 $const41 ___373_n 	%line{29} %argrw{"wrr"}
+	add		$tmp40 $const40 $tmp39 	%argrw{"wrr"}
+	mul		___373_c ___373_c $tmp40 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:30
+#     return c;
+	mul		$tmp41 $const43 ___373_tw 	%line{30} %argrw{"wrr"}
+	add		$tmp42 $const42 $tmp41 	%argrw{"wrr"}
+	mul		___373_c ___373_c $tmp42 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:31
+# }
+	assign		Col ___373_c 	%line{31} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:76
+#         Col = plaid(y, z * 0.7 + x * 0.3, 1.15);
+	ge		$tmp43 z $const25 	%line{76} %argrw{"wrr"}
+	neq		$tmp44 $tmp43 $const4 	%argrw{"wrr"}
+	if		$tmp44 87 87 	%argrw{"r"}
+	lt		$tmp45 z $const44 	%argrw{"wrr"}
+	neq		$tmp46 $tmp45 $const4 	%argrw{"wrr"}
+	assign		$tmp44 $tmp46 	%argrw{"wr"}
+	neq		$tmp47 $tmp44 $const4 	%argrw{"wrr"}
+	if		$tmp47 92 92 	%argrw{"r"}
+	gt		$tmp48 ax $const45 	%argrw{"wrr"}
+	neq		$tmp49 $tmp48 $const4 	%argrw{"wrr"}
+	assign		$tmp47 $tmp49 	%argrw{"wr"}
+	if		$tmp47 188 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:77
+#     }
+	mul		$tmp50 z $const46 	%line{77} %argrw{"wrr"}
+	mul		$tmp51 x $const47 	%argrw{"wrr"}
+	add		$tmp52 $tmp50 $tmp51 	%argrw{"wrr"}
+	functioncall	$const49 188 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:12
+#     float fa = mod(a * s, 1.0), fb = mod(b * s, 1.0);
+	assign		___372_s $const50 	%line{12} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:13
+#     float ba = box(fa, 0.0, 0.42), bb = box(fb, 0.0, 0.42);
+	mul		$tmp53 y ___372_s 	%line{13} %argrw{"wrr"}
+	functioncall	$const51 104 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:132
+# float  mod (float  a, float  b) { return a - b*floor(a/b); }
+	div		$tmp55 $tmp53 $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{132} %argrw{"wrr"}
+	floor		$tmp54 $tmp55 	%argrw{"wr"}
+	mul		$tmp56 $const26 $tmp54 	%argrw{"wrr"}
+	sub		___372_fa $tmp53 $tmp56 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:13
+#     float ba = box(fa, 0.0, 0.42), bb = box(fb, 0.0, 0.42);
+	mul		$tmp57 $tmp52 ___372_s 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{13} %argrw{"wrr"}
+	functioncall	$const51 110 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:132
+# float  mod (float  a, float  b) { return a - b*floor(a/b); }
+	div		$tmp59 $tmp57 $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{132} %argrw{"wrr"}
+	floor		$tmp58 $tmp59 	%argrw{"wr"}
+	mul		$tmp60 $const26 $tmp58 	%argrw{"wrr"}
+	sub		___372_fb $tmp57 $tmp60 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:14
+#     color c = color(0.72, 0.06, 0.05) * light;
+	functioncall	$const53 121 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{14} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp61 ___372_fa $const25 	%line{7} %argrw{"wrr"}
+	neq		$tmp62 $tmp61 $const4 	%argrw{"wrr"}
+	if		$tmp62 117 117 	%argrw{"r"}
+	lt		$tmp63 ___372_fa $const52 	%argrw{"wrr"}
+	neq		$tmp64 $tmp63 $const4 	%argrw{"wrr"}
+	assign		$tmp62 $tmp64 	%argrw{"wr"}
+	if		$tmp62 119 120 	%argrw{"r"}
+	assign		___372_ba $const26 	%argrw{"wr"}
+	assign		___372_ba $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:14
+#     color c = color(0.72, 0.06, 0.05) * light;
+	functioncall	$const53 132 	%line{14} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp65 ___372_fb $const25 	%line{7} %argrw{"wrr"}
+	neq		$tmp66 $tmp65 $const4 	%argrw{"wrr"}
+	if		$tmp66 128 128 	%argrw{"r"}
+	lt		$tmp67 ___372_fb $const52 	%argrw{"wrr"}
+	neq		$tmp68 $tmp67 $const4 	%argrw{"wrr"}
+	assign		$tmp66 $tmp68 	%argrw{"wr"}
+	if		$tmp66 130 131 	%argrw{"r"}
+	assign		___372_bb $const26 	%argrw{"wr"}
+	assign		___372_bb $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:15
+#     c = mix(c, color(0.32, 0.02, 0.03), 0.55 * ba + 0.55 * bb);   // dark bands, darker where they cross
+	mul		___372_c $const54 $const48 	%line{15} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:16
+#     float thin = max(box(fa, 0.66, 0.70), box(fb, 0.66, 0.70));
+	mul		$tmp71 $const56 ___372_ba 	%line{16} %argrw{"wrr"}
+	mul		$tmp72 $const56 ___372_bb 	%argrw{"wrr"}
+	add		$tmp73 $tmp71 $tmp72 	%argrw{"wrr"}
+	mix		___372_c ___372_c $const55 $tmp73 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	functioncall	$const53 148 	%line{17} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp75 ___372_fa $const57 	%line{7} %argrw{"wrr"}
+	neq		$tmp76 $tmp75 $const4 	%argrw{"wrr"}
+	if		$tmp76 144 144 	%argrw{"r"}
+	lt		$tmp77 ___372_fa $const46 	%argrw{"wrr"}
+	neq		$tmp78 $tmp77 $const4 	%argrw{"wrr"}
+	assign		$tmp76 $tmp78 	%argrw{"wr"}
+	if		$tmp76 146 147 	%argrw{"r"}
+	assign		$tmp74 $const26 	%argrw{"wr"}
+	assign		$tmp74 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	functioncall	$const53 159 	%line{17} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp80 ___372_fb $const57 	%line{7} %argrw{"wrr"}
+	neq		$tmp81 $tmp80 $const4 	%argrw{"wrr"}
+	if		$tmp81 155 155 	%argrw{"r"}
+	lt		$tmp82 ___372_fb $const46 	%argrw{"wrr"}
+	neq		$tmp83 $tmp82 $const4 	%argrw{"wrr"}
+	assign		$tmp81 $tmp83 	%argrw{"wr"}
+	if		$tmp81 157 158 	%argrw{"r"}
+	assign		$tmp79 $const26 	%argrw{"wr"}
+	assign		$tmp79 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	max		___372_thin $tmp74 $tmp79 	%line{17} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:18
+#     float thin2 = max(box(fa, 0.84, 0.87), box(fb, 0.84, 0.87));
+	mul		$tmp85 ___372_thin $const19 	%line{18} %argrw{"wrr"}
+	mix		___372_c ___372_c $const58 $tmp85 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	functioncall	$const53 173 	%line{19} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp87 ___372_fa $const59 	%line{7} %argrw{"wrr"}
+	neq		$tmp88 $tmp87 $const4 	%argrw{"wrr"}
+	if		$tmp88 169 169 	%argrw{"r"}
+	lt		$tmp89 ___372_fa $const60 	%argrw{"wrr"}
+	neq		$tmp90 $tmp89 $const4 	%argrw{"wrr"}
+	assign		$tmp88 $tmp90 	%argrw{"wr"}
+	if		$tmp88 171 172 	%argrw{"r"}
+	assign		$tmp86 $const26 	%argrw{"wr"}
+	assign		$tmp86 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	functioncall	$const53 184 	%line{19} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp92 ___372_fb $const59 	%line{7} %argrw{"wrr"}
+	neq		$tmp93 $tmp92 $const4 	%argrw{"wrr"}
+	if		$tmp93 180 180 	%argrw{"r"}
+	lt		$tmp94 ___372_fb $const60 	%argrw{"wrr"}
+	neq		$tmp95 $tmp94 $const4 	%argrw{"wrr"}
+	assign		$tmp93 $tmp95 	%argrw{"wr"}
+	if		$tmp93 182 183 	%argrw{"r"}
+	assign		$tmp91 $const26 	%argrw{"wr"}
+	assign		$tmp91 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	max		___372_thin2 $tmp86 $tmp91 	%line{19} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:20
+#     return c;
+	mul		$tmp97 ___372_thin2 $const20 	%line{20} %argrw{"wrr"}
+	mix		___372_c ___372_c $const61 $tmp97 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:21
+# }
+	assign		Col ___372_c 	%line{21} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:79
+#         Col = denim(p, 1.0);
+	lt		$tmp98 z $const62 	%line{79} %argrw{"wrr"}
+	if		$tmp98 317 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:80
+#         int front = y < 0.0 && n[1] < -0.2;
+	functioncall	$const36 212 	%line{80} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:26
+#     float tw = sin((p[0] + p[1] + p[2]) * 900.0) * 0.5 + 0.5;    // diagonal twill
+	mul		$tmp100 p $const37 	%line{26} %argrw{"wrr"}
+	noise		$tmp99 $const14 $tmp100 	%argrw{"wrr"}
+	mul		$tmp101 $tmp99 $const16 	%argrw{"wrr"}
+	add		___373_n $tmp101 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:27
+#     color c = color(0.13, 0.25, 0.50) * light;
+	compref		$tmp103 p $const4 	%line{27} %argrw{"wrr"}
+	compref		$tmp104 p $const5 	%argrw{"wrr"}
+	add		$tmp105 $tmp103 $tmp104 	%argrw{"wrr"}
+	compref		$tmp106 p $const6 	%argrw{"wrr"}
+	add		$tmp107 $tmp105 $tmp106 	%argrw{"wrr"}
+	mul		$tmp108 $tmp107 $const38 	%argrw{"wrr"}
+	sin		$tmp102 $tmp108 	%argrw{"wr"}
+	mul		$tmp109 $tmp102 $const16 	%argrw{"wrr"}
+	add		___373_tw $tmp109 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:28
+#     c *= 0.85 + 0.25 * n;
+	mul		___373_c $const39 $const26 	%line{28} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:29
+#     c *= 0.93 + 0.07 * tw;
+	mul		$tmp111 $const41 ___373_n 	%line{29} %argrw{"wrr"}
+	add		$tmp112 $const40 $tmp111 	%argrw{"wrr"}
+	mul		___373_c ___373_c $tmp112 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:30
+#     return c;
+	mul		$tmp113 $const43 ___373_tw 	%line{30} %argrw{"wrr"}
+	add		$tmp114 $const42 $tmp113 	%argrw{"wrr"}
+	mul		___373_c ___373_c $tmp114 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:31
+# }
+	assign		Col ___373_c 	%line{31} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:81
+#         float ca = cos(0.35), sa = sin(0.35);
+	lt		$tmp115 y $const25 	%line{81} %argrw{"wrr"}
+	neq		$tmp116 $tmp115 $const4 	%argrw{"wrr"}
+	if		$tmp116 219 219 	%argrw{"r"}
+	compref		$tmp117 n $const5 	%argrw{"wrr"}
+	lt		$tmp118 $tmp117 $const63 	%argrw{"wrr"}
+	neq		$tmp119 $tmp118 $const4 	%argrw{"wrr"}
+	assign		$tmp116 $tmp119 	%argrw{"wr"}
+	assign		___380_front $tmp116 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:82
+#         float u = (xr - 0.168) * ca - (z + 0.462) * sa, v = (xr - 0.168) * sa + (z + 0.462) * ca;
+	cos		___380_ca $const64 	%line{82} %argrw{"wr"}
+	sin		___380_sa $const64 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:83
+#         if (front && fabs(xr + 0.150) < 0.042 && fabs(z + 0.425) < 0.05) {
+	sub		$tmp120 xr $const65 	%line{83} %argrw{"wrr"}
+	mul		$tmp121 $tmp120 ___380_ca 	%argrw{"wrr"}
+	add		$tmp122 z $const66 	%argrw{"wrr"}
+	mul		$tmp123 $tmp122 ___380_sa 	%argrw{"wrr"}
+	sub		___380_u $tmp121 $tmp123 	%argrw{"wrr"}
+	sub		$tmp124 xr $const65 	%argrw{"wrr"}
+	mul		$tmp125 $tmp124 ___380_sa 	%argrw{"wrr"}
+	add		$tmp126 z $const66 	%argrw{"wrr"}
+	mul		$tmp127 $tmp126 ___380_ca 	%argrw{"wrr"}
+	add		___380_v $tmp125 $tmp127 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:84
+#             Col = color(0.70, 0.42, 0.18) * (0.9 + 0.2 * noise("perlin", p * 60.0));      // brown patch
+	neq		$tmp128 ___380_front $const4 	%line{84} %argrw{"wrr"}
+	if		$tmp128 239 239 	%argrw{"r"}
+	add		$tmp130 xr $const67 	%argrw{"wrr"}
+	fabs		$tmp129 $tmp130 	%argrw{"wr"}
+	lt		$tmp131 $tmp129 $const68 	%argrw{"wrr"}
+	neq		$tmp132 $tmp131 $const4 	%argrw{"wrr"}
+	assign		$tmp128 $tmp132 	%argrw{"wr"}
+	neq		$tmp133 $tmp128 $const4 	%argrw{"wrr"}
+	if		$tmp133 246 246 	%argrw{"r"}
+	add		$tmp135 z $const69 	%argrw{"wrr"}
+	fabs		$tmp134 $tmp135 	%argrw{"wr"}
+	lt		$tmp136 $tmp134 $const70 	%argrw{"wrr"}
+	neq		$tmp137 $tmp136 $const4 	%argrw{"wrr"}
+	assign		$tmp133 $tmp137 	%argrw{"wr"}
+	if		$tmp133 264 317 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:85
+#             if (fabs(xr + 0.150) > 0.036 || fabs(z + 0.425) > 0.044) Col = color(0.95, 0.85, 0.55);  // stitches
+	mul		$tmp140 p $const73 	%line{85} %argrw{"wrr"}
+	noise		$tmp139 $const14 $tmp140 	%argrw{"wrr"}
+	mul		$tmp141 $const72 $tmp139 	%argrw{"wrr"}
+	add		$tmp142 $const29 $tmp141 	%argrw{"wrr"}
+	mul		Col $const71 $tmp142 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:86
+#         }
+	add		$tmp144 xr $const67 	%line{86} %argrw{"wrr"}
+	fabs		$tmp143 $tmp144 	%argrw{"wr"}
+	gt		$tmp145 $tmp143 $const74 	%argrw{"wrr"}
+	neq		$tmp146 $tmp145 $const4 	%argrw{"wrr"}
+	if		$tmp146 257 262 	%argrw{"r"}
+	add		$tmp148 z $const69 	%argrw{"wrr"}
+	fabs		$tmp147 $tmp148 	%argrw{"wr"}
+	gt		$tmp149 $tmp147 $const75 	%argrw{"wrr"}
+	neq		$tmp150 $tmp149 $const4 	%argrw{"wrr"}
+	assign		$tmp146 $tmp150 	%argrw{"wr"}
+	if		$tmp146 264 264 	%argrw{"r"}
+	assign		Col $const76 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:88
+#             Col = mix(color(0.75, 0.80, 0.92), color(0.15, 0.25, 0.60),
+	neq		$tmp151 ___380_front $const4 	%line{88} %argrw{"wrr"}
+	if		$tmp151 270 270 	%argrw{"r"}
+	fabs		$tmp152 ___380_u 	%argrw{"wr"}
+	lt		$tmp153 $tmp152 $const77 	%argrw{"wrr"}
+	neq		$tmp154 $tmp153 $const4 	%argrw{"wrr"}
+	assign		$tmp151 $tmp154 	%argrw{"wr"}
+	neq		$tmp155 $tmp151 $const4 	%argrw{"wrr"}
+	if		$tmp155 276 276 	%argrw{"r"}
+	fabs		$tmp156 ___380_v 	%argrw{"wr"}
+	lt		$tmp157 $tmp156 $const78 	%argrw{"wrr"}
+	neq		$tmp158 $tmp157 $const4 	%argrw{"wrr"}
+	assign		$tmp155 $tmp158 	%argrw{"wr"}
+	if		$tmp155 317 317 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:90
+#         }
+	mul		$tmp163 ___380_u $const73 	%line{90} %argrw{"wrr"}
+	add		$tmp164 $tmp163 $const81 	%argrw{"wrr"}
+	functioncall	$const51 284 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:132
+# float  mod (float  a, float  b) { return a - b*floor(a/b); }
+	div		$tmp166 $tmp164 $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{132} %argrw{"wrr"}
+	floor		$tmp165 $tmp166 	%argrw{"wr"}
+	mul		$tmp167 $const26 $tmp165 	%argrw{"wrr"}
+	sub		$tmp162 $tmp164 $tmp167 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:90
+#         }
+	functioncall	$const53 295 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{90} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp168 $tmp162 $const25 	%line{7} %argrw{"wrr"}
+	neq		$tmp169 $tmp168 $const4 	%argrw{"wrr"}
+	if		$tmp169 291 291 	%argrw{"r"}
+	lt		$tmp170 $tmp162 $const16 	%argrw{"wrr"}
+	neq		$tmp171 $tmp170 $const4 	%argrw{"wrr"}
+	assign		$tmp169 $tmp171 	%argrw{"wr"}
+	if		$tmp169 293 294 	%argrw{"r"}
+	assign		$tmp161 $const26 	%argrw{"wr"}
+	assign		$tmp161 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:90
+#         }
+	mul		$tmp172 $const16 $tmp161 	%line{90} %argrw{"wrr"}
+	mul		$tmp175 ___380_v $const73 	%argrw{"wrr"}
+	add		$tmp176 $tmp175 $const81 	%argrw{"wrr"}
+	functioncall	$const51 303 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:132
+# float  mod (float  a, float  b) { return a - b*floor(a/b); }
+	div		$tmp178 $tmp176 $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{132} %argrw{"wrr"}
+	floor		$tmp177 $tmp178 	%argrw{"wr"}
+	mul		$tmp179 $const26 $tmp177 	%argrw{"wrr"}
+	sub		$tmp174 $tmp176 $tmp179 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:90
+#         }
+	functioncall	$const53 314 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{90} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp180 $tmp174 $const25 	%line{7} %argrw{"wrr"}
+	neq		$tmp181 $tmp180 $const4 	%argrw{"wrr"}
+	if		$tmp181 310 310 	%argrw{"r"}
+	lt		$tmp182 $tmp174 $const16 	%argrw{"wrr"}
+	neq		$tmp183 $tmp182 $const4 	%argrw{"wrr"}
+	assign		$tmp181 $tmp183 	%argrw{"wr"}
+	if		$tmp181 312 313 	%argrw{"r"}
+	assign		$tmp173 $const26 	%argrw{"wr"}
+	assign		$tmp173 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:90
+#         }
+	mul		$tmp184 $const16 $tmp173 	%line{90} %argrw{"wrr"}
+	add		$tmp185 $tmp172 $tmp184 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:89
+#                       0.5 * box(mod(u * 60.0 + 10.0, 1.0), 0.0, 0.5) + 0.5 * box(mod(v * 60.0 + 10.0, 1.0), 0.0, 0.5));
+	mix		Col $const79 $const80 $tmp185 	%line{89} %argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:93
+#         int frontside = y < 0.03;
+	lt		$tmp186 z $const69 	%line{93} %argrw{"wrr"}
+	if		$tmp186 615 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:94
+#         Col = ax > 0.19 ? plaid(y, z, 1.0) : plaid(x, z, 1.0);
+	lt		___383_frontside y $const82 	%line{94} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:95
+#         float bibtop = frontside ? 0.215 : 0.12;
+	gt		$tmp187 ax $const83 	%line{95} %argrw{"wrr"}
+	if		$tmp187 414 506 	%argrw{"r"}
+	functioncall	$const49 414 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:12
+#     float fa = mod(a * s, 1.0), fb = mod(b * s, 1.0);
+	assign		___372_s $const50 	%line{12} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:13
+#     float ba = box(fa, 0.0, 0.42), bb = box(fb, 0.0, 0.42);
+	mul		$tmp188 y ___372_s 	%line{13} %argrw{"wrr"}
+	functioncall	$const51 330 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:132
+# float  mod (float  a, float  b) { return a - b*floor(a/b); }
+	div		$tmp190 $tmp188 $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{132} %argrw{"wrr"}
+	floor		$tmp189 $tmp190 	%argrw{"wr"}
+	mul		$tmp191 $const26 $tmp189 	%argrw{"wrr"}
+	sub		___372_fa $tmp188 $tmp191 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:13
+#     float ba = box(fa, 0.0, 0.42), bb = box(fb, 0.0, 0.42);
+	mul		$tmp192 z ___372_s 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{13} %argrw{"wrr"}
+	functioncall	$const51 336 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:132
+# float  mod (float  a, float  b) { return a - b*floor(a/b); }
+	div		$tmp194 $tmp192 $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{132} %argrw{"wrr"}
+	floor		$tmp193 $tmp194 	%argrw{"wr"}
+	mul		$tmp195 $const26 $tmp193 	%argrw{"wrr"}
+	sub		___372_fb $tmp192 $tmp195 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:14
+#     color c = color(0.72, 0.06, 0.05) * light;
+	functioncall	$const53 347 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{14} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp196 ___372_fa $const25 	%line{7} %argrw{"wrr"}
+	neq		$tmp197 $tmp196 $const4 	%argrw{"wrr"}
+	if		$tmp197 343 343 	%argrw{"r"}
+	lt		$tmp198 ___372_fa $const52 	%argrw{"wrr"}
+	neq		$tmp199 $tmp198 $const4 	%argrw{"wrr"}
+	assign		$tmp197 $tmp199 	%argrw{"wr"}
+	if		$tmp197 345 346 	%argrw{"r"}
+	assign		___372_ba $const26 	%argrw{"wr"}
+	assign		___372_ba $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:14
+#     color c = color(0.72, 0.06, 0.05) * light;
+	functioncall	$const53 358 	%line{14} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp200 ___372_fb $const25 	%line{7} %argrw{"wrr"}
+	neq		$tmp201 $tmp200 $const4 	%argrw{"wrr"}
+	if		$tmp201 354 354 	%argrw{"r"}
+	lt		$tmp202 ___372_fb $const52 	%argrw{"wrr"}
+	neq		$tmp203 $tmp202 $const4 	%argrw{"wrr"}
+	assign		$tmp201 $tmp203 	%argrw{"wr"}
+	if		$tmp201 356 357 	%argrw{"r"}
+	assign		___372_bb $const26 	%argrw{"wr"}
+	assign		___372_bb $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:15
+#     c = mix(c, color(0.32, 0.02, 0.03), 0.55 * ba + 0.55 * bb);   // dark bands, darker where they cross
+	mul		___372_c $const54 $const26 	%line{15} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:16
+#     float thin = max(box(fa, 0.66, 0.70), box(fb, 0.66, 0.70));
+	mul		$tmp206 $const56 ___372_ba 	%line{16} %argrw{"wrr"}
+	mul		$tmp207 $const56 ___372_bb 	%argrw{"wrr"}
+	add		$tmp208 $tmp206 $tmp207 	%argrw{"wrr"}
+	mix		___372_c ___372_c $const55 $tmp208 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	functioncall	$const53 374 	%line{17} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp210 ___372_fa $const57 	%line{7} %argrw{"wrr"}
+	neq		$tmp211 $tmp210 $const4 	%argrw{"wrr"}
+	if		$tmp211 370 370 	%argrw{"r"}
+	lt		$tmp212 ___372_fa $const46 	%argrw{"wrr"}
+	neq		$tmp213 $tmp212 $const4 	%argrw{"wrr"}
+	assign		$tmp211 $tmp213 	%argrw{"wr"}
+	if		$tmp211 372 373 	%argrw{"r"}
+	assign		$tmp209 $const26 	%argrw{"wr"}
+	assign		$tmp209 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	functioncall	$const53 385 	%line{17} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp215 ___372_fb $const57 	%line{7} %argrw{"wrr"}
+	neq		$tmp216 $tmp215 $const4 	%argrw{"wrr"}
+	if		$tmp216 381 381 	%argrw{"r"}
+	lt		$tmp217 ___372_fb $const46 	%argrw{"wrr"}
+	neq		$tmp218 $tmp217 $const4 	%argrw{"wrr"}
+	assign		$tmp216 $tmp218 	%argrw{"wr"}
+	if		$tmp216 383 384 	%argrw{"r"}
+	assign		$tmp214 $const26 	%argrw{"wr"}
+	assign		$tmp214 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	max		___372_thin $tmp209 $tmp214 	%line{17} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:18
+#     float thin2 = max(box(fa, 0.84, 0.87), box(fb, 0.84, 0.87));
+	mul		$tmp220 ___372_thin $const19 	%line{18} %argrw{"wrr"}
+	mix		___372_c ___372_c $const58 $tmp220 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	functioncall	$const53 399 	%line{19} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp222 ___372_fa $const59 	%line{7} %argrw{"wrr"}
+	neq		$tmp223 $tmp222 $const4 	%argrw{"wrr"}
+	if		$tmp223 395 395 	%argrw{"r"}
+	lt		$tmp224 ___372_fa $const60 	%argrw{"wrr"}
+	neq		$tmp225 $tmp224 $const4 	%argrw{"wrr"}
+	assign		$tmp223 $tmp225 	%argrw{"wr"}
+	if		$tmp223 397 398 	%argrw{"r"}
+	assign		$tmp221 $const26 	%argrw{"wr"}
+	assign		$tmp221 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	functioncall	$const53 410 	%line{19} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp227 ___372_fb $const59 	%line{7} %argrw{"wrr"}
+	neq		$tmp228 $tmp227 $const4 	%argrw{"wrr"}
+	if		$tmp228 406 406 	%argrw{"r"}
+	lt		$tmp229 ___372_fb $const60 	%argrw{"wrr"}
+	neq		$tmp230 $tmp229 $const4 	%argrw{"wrr"}
+	assign		$tmp228 $tmp230 	%argrw{"wr"}
+	if		$tmp228 408 409 	%argrw{"r"}
+	assign		$tmp226 $const26 	%argrw{"wr"}
+	assign		$tmp226 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	max		___372_thin2 $tmp221 $tmp226 	%line{19} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:20
+#     return c;
+	mul		$tmp232 ___372_thin2 $const20 	%line{20} %argrw{"wrr"}
+	mix		___372_c ___372_c $const61 $tmp232 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:21
+# }
+	assign		Col ___372_c 	%line{21} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:95
+#         float bibtop = frontside ? 0.215 : 0.12;
+	functioncall	$const49 506 	%line{95} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:12
+#     float fa = mod(a * s, 1.0), fb = mod(b * s, 1.0);
+	assign		___372_s $const50 	%line{12} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:13
+#     float ba = box(fa, 0.0, 0.42), bb = box(fb, 0.0, 0.42);
+	mul		$tmp233 x ___372_s 	%line{13} %argrw{"wrr"}
+	functioncall	$const51 422 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:132
+# float  mod (float  a, float  b) { return a - b*floor(a/b); }
+	div		$tmp235 $tmp233 $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{132} %argrw{"wrr"}
+	floor		$tmp234 $tmp235 	%argrw{"wr"}
+	mul		$tmp236 $const26 $tmp234 	%argrw{"wrr"}
+	sub		___372_fa $tmp233 $tmp236 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:13
+#     float ba = box(fa, 0.0, 0.42), bb = box(fb, 0.0, 0.42);
+	mul		$tmp237 z ___372_s 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{13} %argrw{"wrr"}
+	functioncall	$const51 428 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:132
+# float  mod (float  a, float  b) { return a - b*floor(a/b); }
+	div		$tmp239 $tmp237 $const26 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{132} %argrw{"wrr"}
+	floor		$tmp238 $tmp239 	%argrw{"wr"}
+	mul		$tmp240 $const26 $tmp238 	%argrw{"wrr"}
+	sub		___372_fb $tmp237 $tmp240 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:14
+#     color c = color(0.72, 0.06, 0.05) * light;
+	functioncall	$const53 439 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{14} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp241 ___372_fa $const25 	%line{7} %argrw{"wrr"}
+	neq		$tmp242 $tmp241 $const4 	%argrw{"wrr"}
+	if		$tmp242 435 435 	%argrw{"r"}
+	lt		$tmp243 ___372_fa $const52 	%argrw{"wrr"}
+	neq		$tmp244 $tmp243 $const4 	%argrw{"wrr"}
+	assign		$tmp242 $tmp244 	%argrw{"wr"}
+	if		$tmp242 437 438 	%argrw{"r"}
+	assign		___372_ba $const26 	%argrw{"wr"}
+	assign		___372_ba $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:14
+#     color c = color(0.72, 0.06, 0.05) * light;
+	functioncall	$const53 450 	%line{14} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp245 ___372_fb $const25 	%line{7} %argrw{"wrr"}
+	neq		$tmp246 $tmp245 $const4 	%argrw{"wrr"}
+	if		$tmp246 446 446 	%argrw{"r"}
+	lt		$tmp247 ___372_fb $const52 	%argrw{"wrr"}
+	neq		$tmp248 $tmp247 $const4 	%argrw{"wrr"}
+	assign		$tmp246 $tmp248 	%argrw{"wr"}
+	if		$tmp246 448 449 	%argrw{"r"}
+	assign		___372_bb $const26 	%argrw{"wr"}
+	assign		___372_bb $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:15
+#     c = mix(c, color(0.32, 0.02, 0.03), 0.55 * ba + 0.55 * bb);   // dark bands, darker where they cross
+	mul		___372_c $const54 $const26 	%line{15} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:16
+#     float thin = max(box(fa, 0.66, 0.70), box(fb, 0.66, 0.70));
+	mul		$tmp251 $const56 ___372_ba 	%line{16} %argrw{"wrr"}
+	mul		$tmp252 $const56 ___372_bb 	%argrw{"wrr"}
+	add		$tmp253 $tmp251 $tmp252 	%argrw{"wrr"}
+	mix		___372_c ___372_c $const55 $tmp253 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	functioncall	$const53 466 	%line{17} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp255 ___372_fa $const57 	%line{7} %argrw{"wrr"}
+	neq		$tmp256 $tmp255 $const4 	%argrw{"wrr"}
+	if		$tmp256 462 462 	%argrw{"r"}
+	lt		$tmp257 ___372_fa $const46 	%argrw{"wrr"}
+	neq		$tmp258 $tmp257 $const4 	%argrw{"wrr"}
+	assign		$tmp256 $tmp258 	%argrw{"wr"}
+	if		$tmp256 464 465 	%argrw{"r"}
+	assign		$tmp254 $const26 	%argrw{"wr"}
+	assign		$tmp254 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	functioncall	$const53 477 	%line{17} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp260 ___372_fb $const57 	%line{7} %argrw{"wrr"}
+	neq		$tmp261 $tmp260 $const4 	%argrw{"wrr"}
+	if		$tmp261 473 473 	%argrw{"r"}
+	lt		$tmp262 ___372_fb $const46 	%argrw{"wrr"}
+	neq		$tmp263 $tmp262 $const4 	%argrw{"wrr"}
+	assign		$tmp261 $tmp263 	%argrw{"wr"}
+	if		$tmp261 475 476 	%argrw{"r"}
+	assign		$tmp259 $const26 	%argrw{"wr"}
+	assign		$tmp259 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:17
+#     c = mix(c, color(0.85, 0.80, 0.70), thin * 0.45);              // cream pinstripes
+	max		___372_thin $tmp254 $tmp259 	%line{17} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:18
+#     float thin2 = max(box(fa, 0.84, 0.87), box(fb, 0.84, 0.87));
+	mul		$tmp265 ___372_thin $const19 	%line{18} %argrw{"wrr"}
+	mix		___372_c ___372_c $const58 $tmp265 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	functioncall	$const53 491 	%line{19} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp267 ___372_fa $const59 	%line{7} %argrw{"wrr"}
+	neq		$tmp268 $tmp267 $const4 	%argrw{"wrr"}
+	if		$tmp268 487 487 	%argrw{"r"}
+	lt		$tmp269 ___372_fa $const60 	%argrw{"wrr"}
+	neq		$tmp270 $tmp269 $const4 	%argrw{"wrr"}
+	assign		$tmp268 $tmp270 	%argrw{"wr"}
+	if		$tmp268 489 490 	%argrw{"r"}
+	assign		$tmp266 $const26 	%argrw{"wr"}
+	assign		$tmp266 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	functioncall	$const53 502 	%line{19} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:7
+# float ell(float u, float v, float rx, float rz) { return (u * u) / (rx * rx) + (v * v) / (rz * rz); }
+	gt		$tmp272 ___372_fb $const59 	%line{7} %argrw{"wrr"}
+	neq		$tmp273 $tmp272 $const4 	%argrw{"wrr"}
+	if		$tmp273 498 498 	%argrw{"r"}
+	lt		$tmp274 ___372_fb $const60 	%argrw{"wrr"}
+	neq		$tmp275 $tmp274 $const4 	%argrw{"wrr"}
+	assign		$tmp273 $tmp275 	%argrw{"wr"}
+	if		$tmp273 500 501 	%argrw{"r"}
+	assign		$tmp271 $const26 	%argrw{"wr"}
+	assign		$tmp271 $const25 	%argrw{"wr"}
+	return
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:19
+#     c = mix(c, color(0.10, 0.12, 0.25), thin2 * 0.6);              // navy pinstripes
+	max		___372_thin2 $tmp266 $tmp271 	%line{19} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:20
+#     return c;
+	mul		$tmp277 ___372_thin2 $const20 	%line{20} %argrw{"wrr"}
+	mix		___372_c ___372_c $const61 $tmp277 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:21
+# }
+	assign		Col ___372_c 	%line{21} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:96
+#         int bib = z < bibtop && ax < 0.165;
+	if		___383_frontside 508 509 	%line{96} %argrw{"r"}
+	assign		___383_bibtop $const84 	%argrw{"wr"}
+	assign		___383_bibtop $const85 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:97
+#         int strap = z >= bibtop && z < 0.405 && fabs(ax - 0.10) < 0.024;
+	lt		$tmp278 z ___383_bibtop 	%line{97} %argrw{"wrr"}
+	neq		$tmp279 $tmp278 $const4 	%argrw{"wrr"}
+	if		$tmp279 515 515 	%argrw{"r"}
+	lt		$tmp280 ax $const86 	%argrw{"wrr"}
+	neq		$tmp281 $tmp280 $const4 	%argrw{"wrr"}
+	assign		$tmp279 $tmp281 	%argrw{"wr"}
+	assign		___383_bib $tmp279 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:98
+#         if (bib || strap || (z < 0.02 && ax < 0.22)) {
+	ge		$tmp282 z ___383_bibtop 	%line{98} %argrw{"wrr"}
+	neq		$tmp283 $tmp282 $const4 	%argrw{"wrr"}
+	if		$tmp283 522 522 	%argrw{"r"}
+	lt		$tmp284 z $const87 	%argrw{"wrr"}
+	neq		$tmp285 $tmp284 $const4 	%argrw{"wrr"}
+	assign		$tmp283 $tmp285 	%argrw{"wr"}
+	neq		$tmp286 $tmp283 $const4 	%argrw{"wrr"}
+	if		$tmp286 529 529 	%argrw{"r"}
+	sub		$tmp288 ax $const88 	%argrw{"wrr"}
+	fabs		$tmp287 $tmp288 	%argrw{"wr"}
+	lt		$tmp289 $tmp287 $const89 	%argrw{"wrr"}
+	neq		$tmp290 $tmp289 $const4 	%argrw{"wrr"}
+	assign		$tmp286 $tmp290 	%argrw{"wr"}
+	assign		___383_strap $tmp286 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:99
+#             Col = denim(p, 1.0);
+	neq		$tmp291 ___383_bib $const4 	%line{99} %argrw{"wrr"}
+	if		$tmp291 532 534 	%argrw{"r"}
+	neq		$tmp292 ___383_strap $const4 	%argrw{"wrr"}
+	assign		$tmp291 $tmp292 	%argrw{"wr"}
+	neq		$tmp293 $tmp291 $const4 	%argrw{"wrr"}
+	if		$tmp293 536 544 	%argrw{"r"}
+	lt		$tmp294 z $const90 	%argrw{"wrr"}
+	neq		$tmp295 $tmp294 $const4 	%argrw{"wrr"}
+	if		$tmp295 542 542 	%argrw{"r"}
+	lt		$tmp296 ax $const91 	%argrw{"wrr"}
+	neq		$tmp297 $tmp296 $const4 	%argrw{"wrr"}
+	assign		$tmp295 $tmp297 	%argrw{"wr"}
+	neq		$tmp298 $tmp295 $const4 	%argrw{"wrr"}
+	assign		$tmp293 $tmp298 	%argrw{"wr"}
+	if		$tmp293 615 615 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:100
+#             if (frontside && hypot(ax - 0.10, z - 0.200) < 0.016) { Col = color(0.95, 0.72, 0.25); Rough = 0.3; }  // brass buttons
+	functioncall	$const36 567 	%line{100} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:26
+#     float tw = sin((p[0] + p[1] + p[2]) * 900.0) * 0.5 + 0.5;    // diagonal twill
+	mul		$tmp300 p $const37 	%line{26} %argrw{"wrr"}
+	noise		$tmp299 $const14 $tmp300 	%argrw{"wrr"}
+	mul		$tmp301 $tmp299 $const16 	%argrw{"wrr"}
+	add		___373_n $tmp301 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:27
+#     color c = color(0.13, 0.25, 0.50) * light;
+	compref		$tmp303 p $const4 	%line{27} %argrw{"wrr"}
+	compref		$tmp304 p $const5 	%argrw{"wrr"}
+	add		$tmp305 $tmp303 $tmp304 	%argrw{"wrr"}
+	compref		$tmp306 p $const6 	%argrw{"wrr"}
+	add		$tmp307 $tmp305 $tmp306 	%argrw{"wrr"}
+	mul		$tmp308 $tmp307 $const38 	%argrw{"wrr"}
+	sin		$tmp302 $tmp308 	%argrw{"wr"}
+	mul		$tmp309 $tmp302 $const16 	%argrw{"wrr"}
+	add		___373_tw $tmp309 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:28
+#     c *= 0.85 + 0.25 * n;
+	mul		___373_c $const39 $const26 	%line{28} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:29
+#     c *= 0.93 + 0.07 * tw;
+	mul		$tmp311 $const41 ___373_n 	%line{29} %argrw{"wrr"}
+	add		$tmp312 $const40 $tmp311 	%argrw{"wrr"}
+	mul		___373_c ___373_c $tmp312 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:30
+#     return c;
+	mul		$tmp313 $const43 ___373_tw 	%line{30} %argrw{"wrr"}
+	add		$tmp314 $const42 $tmp313 	%argrw{"wrr"}
+	mul		___373_c ___373_c $tmp314 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:31
+# }
+	assign		Col ___373_c 	%line{31} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:101
+#             if (frontside && bib && fabs(xr) < 0.07 && z > 0.07 && z < 0.17 && (fabs(xr) > 0.064 || z < 0.076))
+	neq		$tmp315 ___383_frontside $const4 	%line{101} %argrw{"wrr"}
+	if		$tmp315 579 579 	%argrw{"r"}
+	sub		$tmp317 ax $const88 	%argrw{"wrr"}
+	sub		$tmp318 z $const72 	%argrw{"wrr"}
+	functioncall	$const7 576 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:101
+# float hypot (float a, float b) { return sqrt (a*a + b*b); }
+	mul		$tmp319 $tmp317 $tmp317 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %argrw{"wrr"}
+	mul		$tmp320 $tmp318 $tmp318 	%argrw{"wrr"}
+	add		$tmp321 $tmp319 $tmp320 	%argrw{"wrr"}
+	sqrt		$tmp316 $tmp321 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:101
+#             if (frontside && bib && fabs(xr) < 0.07 && z > 0.07 && z < 0.17 && (fabs(xr) > 0.064 || z < 0.076))
+	lt		$tmp322 $tmp316 $const92 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %argrw{"wrr"}
+	neq		$tmp323 $tmp322 $const4 	%argrw{"wrr"}
+	assign		$tmp315 $tmp323 	%argrw{"wr"}
+	if		$tmp315 582 582 	%argrw{"r"}
+	assign		Col $const93 	%argrw{"wr"}
+	assign		Rough $const47 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:102
+#                 Col = color(0.90, 0.62, 0.25);         // bib pocket stitching
+	neq		$tmp324 ___383_frontside $const4 	%line{102} %argrw{"wrr"}
+	if		$tmp324 586 586 	%argrw{"r"}
+	neq		$tmp325 ___383_bib $const4 	%argrw{"wrr"}
+	assign		$tmp324 $tmp325 	%argrw{"wr"}
+	neq		$tmp326 $tmp324 $const4 	%argrw{"wrr"}
+	if		$tmp326 592 592 	%argrw{"r"}
+	fabs		$tmp327 xr 	%argrw{"wr"}
+	lt		$tmp328 $tmp327 $const43 	%argrw{"wrr"}
+	neq		$tmp329 $tmp328 $const4 	%argrw{"wrr"}
+	assign		$tmp326 $tmp329 	%argrw{"wr"}
+	neq		$tmp330 $tmp326 $const4 	%argrw{"wrr"}
+	if		$tmp330 597 597 	%argrw{"r"}
+	gt		$tmp331 z $const43 	%argrw{"wrr"}
+	neq		$tmp332 $tmp331 $const4 	%argrw{"wrr"}
+	assign		$tmp330 $tmp332 	%argrw{"wr"}
+	neq		$tmp333 $tmp330 $const4 	%argrw{"wrr"}
+	if		$tmp333 602 602 	%argrw{"r"}
+	lt		$tmp334 z $const44 	%argrw{"wrr"}
+	neq		$tmp335 $tmp334 $const4 	%argrw{"wrr"}
+	assign		$tmp333 $tmp335 	%argrw{"wr"}
+	neq		$tmp336 $tmp333 $const4 	%argrw{"wrr"}
+	if		$tmp336 613 613 	%argrw{"r"}
+	fabs		$tmp337 xr 	%argrw{"wr"}
+	gt		$tmp338 $tmp337 $const94 	%argrw{"wrr"}
+	neq		$tmp339 $tmp338 $const4 	%argrw{"wrr"}
+	if		$tmp339 608 611 	%argrw{"r"}
+	lt		$tmp340 z $const95 	%argrw{"wrr"}
+	neq		$tmp341 $tmp340 $const4 	%argrw{"wrr"}
+	assign		$tmp339 $tmp341 	%argrw{"wr"}
+	neq		$tmp342 $tmp339 $const4 	%argrw{"wrr"}
+	assign		$tmp336 $tmp342 	%argrw{"wr"}
+	if		$tmp336 615 615 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:103
+#         }
+	assign		Col $const96 	%line{103} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:107
+#                || (z > 0.64 && r > 0.198 && yr > 0.0);
+	gt		$tmp343 z $const97 	%line{107} %argrw{"wrr"}
+	neq		$tmp344 $tmp343 $const4 	%argrw{"wrr"}
+	if		$tmp344 618 626 	%argrw{"r"}
+	gt		$tmp345 z $const98 	%argrw{"wrr"}
+	neq		$tmp346 $tmp345 $const4 	%argrw{"wrr"}
+	if		$tmp346 624 624 	%argrw{"r"}
+	gt		$tmp347 r $const99 	%argrw{"wrr"}
+	neq		$tmp348 $tmp347 $const4 	%argrw{"wrr"}
+	assign		$tmp346 $tmp348 	%argrw{"wr"}
+	neq		$tmp349 $tmp346 $const4 	%argrw{"wrr"}
+	assign		$tmp344 $tmp349 	%argrw{"wr"}
+	neq		$tmp350 $tmp344 $const4 	%argrw{"wrr"}
+	if		$tmp350 628 647 	%argrw{"r"}
+	gt		$tmp351 z $const20 	%argrw{"wrr"}
+	neq		$tmp352 $tmp351 $const4 	%argrw{"wrr"}
+	if		$tmp352 638 638 	%argrw{"r"}
+	lt		$tmp354 yr $const25 	%argrw{"wrr"}
+	if		$tmp354 634 635 	%argrw{"r"}
+	assign		$tmp353 $const41 	%argrw{"wr"}
+	assign		$tmp353 $const84 	%argrw{"wr"}
+	gt		$tmp355 r $tmp353 	%argrw{"wrr"}
+	neq		$tmp356 $tmp355 $const4 	%argrw{"wrr"}
+	assign		$tmp352 $tmp356 	%argrw{"wr"}
+	neq		$tmp357 $tmp352 $const4 	%argrw{"wrr"}
+	if		$tmp357 645 645 	%argrw{"r"}
+	compref		$tmp359 n $const6 	%argrw{"wrr"}
+	fabs		$tmp358 $tmp359 	%argrw{"wr"}
+	gt		$tmp360 $tmp358 $const20 	%argrw{"wrr"}
+	neq		$tmp361 $tmp360 $const4 	%argrw{"wrr"}
+	assign		$tmp357 $tmp361 	%argrw{"wr"}
+	neq		$tmp362 $tmp357 $const4 	%argrw{"wrr"}
+	assign		$tmp350 $tmp362 	%argrw{"wr"}
+	neq		$tmp363 $tmp350 $const4 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:108
+#         float fd = distance(p, FL);
+	if		$tmp363 649 662 	%line{108} %argrw{"r"}
+	gt		$tmp364 z $const100 	%argrw{"wrr"}
+	neq		$tmp365 $tmp364 $const4 	%argrw{"wrr"}
+	if		$tmp365 655 655 	%argrw{"r"}
+	gt		$tmp366 r $const101 	%argrw{"wrr"}
+	neq		$tmp367 $tmp366 $const4 	%argrw{"wrr"}
+	assign		$tmp365 $tmp367 	%argrw{"wr"}
+	neq		$tmp368 $tmp365 $const4 	%argrw{"wrr"}
+	if		$tmp368 660 660 	%argrw{"r"}
+	gt		$tmp369 yr $const25 	%argrw{"wrr"}
+	neq		$tmp370 $tmp369 $const4 	%argrw{"wrr"}
+	assign		$tmp368 $tmp370 	%argrw{"wr"}
+	neq		$tmp371 $tmp368 $const4 	%argrw{"wrr"}
+	assign		$tmp363 $tmp371 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:107
+#                || (z > 0.64 && r > 0.198 && yr > 0.0);
+	assign		___386_hat $tmp363 	%line{107} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:109
+#         if (hat && z > 0.70 && fd < 0.085 && r > 0.20) {  // daisy
+	distance	___386_fd p FL 	%line{109} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:110
+#             Col = color(0.97, 0.97, 0.93);
+	neq		$tmp372 ___386_hat $const4 	%line{110} %argrw{"wrr"}
+	if		$tmp372 669 669 	%argrw{"r"}
+	gt		$tmp373 z $const46 	%argrw{"wrr"}
+	neq		$tmp374 $tmp373 $const4 	%argrw{"wrr"}
+	assign		$tmp372 $tmp374 	%argrw{"wr"}
+	neq		$tmp375 $tmp372 $const4 	%argrw{"wrr"}
+	if		$tmp375 674 674 	%argrw{"r"}
+	lt		$tmp376 ___386_fd $const102 	%argrw{"wrr"}
+	neq		$tmp377 $tmp376 $const4 	%argrw{"wrr"}
+	assign		$tmp375 $tmp377 	%argrw{"wr"}
+	neq		$tmp378 $tmp375 $const4 	%argrw{"wrr"}
+	if		$tmp378 679 679 	%argrw{"r"}
+	gt		$tmp379 r $const72 	%argrw{"wrr"}
+	neq		$tmp380 $tmp379 $const4 	%argrw{"wrr"}
+	assign		$tmp378 $tmp380 	%argrw{"wr"}
+	if		$tmp378 685 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:111
+#             if (fd < 0.026) Col = color(0.98, 0.72, 0.10);
+	assign		Col $const103 	%line{111} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:112
+#             Rough = 0.55;
+	lt		$tmp381 ___386_fd $const104 	%line{112} %argrw{"wrr"}
+	if		$tmp381 684 684 	%argrw{"r"}
+	assign		Col $const105 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:113
+#         }
+	assign		Rough $const56 	%line{113} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:115
+#             Col = straw(p);
+	if		___386_hat 732 977 	%line{115} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:116
+#             Rough = 0.8;
+	functioncall	$const106 716 	%line{116} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:36
+#     float w2 = sin(atan2(p[1], p[0]) * 140.0) * 0.5 + 0.5;
+	compref		$tmp383 p $const6 	%line{36} %argrw{"wrr"}
+	mul		$tmp384 $tmp383 $const107 	%argrw{"wrr"}
+	mul		$tmp386 p $const108 	%argrw{"wrr"}
+	noise		$tmp385 $const14 $tmp386 	%argrw{"wrr"}
+	mul		$tmp387 $tmp385 $const109 	%argrw{"wrr"}
+	add		$tmp388 $tmp384 $tmp387 	%argrw{"wrr"}
+	sin		$tmp382 $tmp388 	%argrw{"wr"}
+	mul		$tmp389 $tmp382 $const16 	%argrw{"wrr"}
+	add		___374_w $tmp389 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:37
+#     color c = color(0.85, 0.66, 0.30);
+	compref		$tmp392 p $const5 	%line{37} %argrw{"wrr"}
+	compref		$tmp393 p $const4 	%argrw{"wrr"}
+	atan2		$tmp391 $tmp392 $tmp393 	%argrw{"wrr"}
+	mul		$tmp394 $tmp391 $const110 	%argrw{"wrr"}
+	sin		$tmp390 $tmp394 	%argrw{"wr"}
+	mul		$tmp395 $tmp390 $const16 	%argrw{"wrr"}
+	add		___374_w2 $tmp395 $const16 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:38
+#     c *= 0.82 + 0.18 * w * (0.6 + 0.4 * w2);
+	assign		___374_c $const111 	%line{38} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:39
+#     c *= 0.9 + 0.2 * noise("perlin", p * 25.0);
+	mul		$tmp396 $const113 ___374_w 	%line{39} %argrw{"wrr"}
+	mul		$tmp397 $const28 ___374_w2 	%argrw{"wrr"}
+	add		$tmp398 $const20 $tmp397 	%argrw{"wrr"}
+	mul		$tmp399 $tmp396 $tmp398 	%argrw{"wrr"}
+	add		$tmp400 $const112 $tmp399 	%argrw{"wrr"}
+	mul		___374_c ___374_c $tmp400 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:40
+#     return c;
+	mul		$tmp402 p $const114 	%line{40} %argrw{"wrr"}
+	noise		$tmp401 $const14 $tmp402 	%argrw{"wrr"}
+	mul		$tmp403 $const72 $tmp401 	%argrw{"wrr"}
+	add		$tmp404 $const29 $tmp403 	%argrw{"wrr"}
+	mul		___374_c ___374_c $tmp404 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:41
+# }
+	assign		Col ___374_c 	%line{41} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:117
+#             if (z < 0.79 && fabs(n[2]) < 0.55 && r < 0.245) Col = color(0.16, 0.32, 0.58);  // hat band
+	assign		Rough $const23 	%line{117} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:118
+#         }
+	lt		$tmp405 z $const115 	%line{118} %argrw{"wrr"}
+	neq		$tmp406 $tmp405 $const4 	%argrw{"wrr"}
+	if		$tmp406 725 725 	%argrw{"r"}
+	compref		$tmp408 n $const6 	%argrw{"wrr"}
+	fabs		$tmp407 $tmp408 	%argrw{"wr"}
+	lt		$tmp409 $tmp407 $const56 	%argrw{"wrr"}
+	neq		$tmp410 $tmp409 $const4 	%argrw{"wrr"}
+	assign		$tmp406 $tmp410 	%argrw{"wr"}
+	neq		$tmp411 $tmp406 $const4 	%argrw{"wrr"}
+	if		$tmp411 730 730 	%argrw{"r"}
+	lt		$tmp412 r $const116 	%argrw{"wrr"}
+	neq		$tmp413 $tmp412 $const4 	%argrw{"wrr"}
+	assign		$tmp411 $tmp413 	%argrw{"wr"}
+	if		$tmp411 732 732 	%argrw{"r"}
+	assign		Col $const117 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:121
+#             int face = (yr < -0.07 && z < 0.622 - 1.2 * xr * xr && (z < 0.58 || n[2] < 0.55)) || z < 0.462;
+	assign		Col HAIR 	%line{121} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:122
+#             int ear = ax > 0.16 && z < 0.60 && z > 0.465 && yr > -0.06 && yr < 0.11;
+	lt		$tmp414 yr $const118 	%line{122} %argrw{"wrr"}
+	neq		$tmp415 $tmp414 $const4 	%argrw{"wrr"}
+	if		$tmp415 742 742 	%argrw{"r"}
+	mul		$tmp416 $const120 xr 	%argrw{"wrr"}
+	mul		$tmp417 $tmp416 xr 	%argrw{"wrr"}
+	sub		$tmp418 $const119 $tmp417 	%argrw{"wrr"}
+	lt		$tmp419 z $tmp418 	%argrw{"wrr"}
+	neq		$tmp420 $tmp419 $const4 	%argrw{"wrr"}
+	assign		$tmp415 $tmp420 	%argrw{"wr"}
+	neq		$tmp421 $tmp415 $const4 	%argrw{"wrr"}
+	if		$tmp421 753 753 	%argrw{"r"}
+	lt		$tmp422 z $const98 	%argrw{"wrr"}
+	neq		$tmp423 $tmp422 $const4 	%argrw{"wrr"}
+	if		$tmp423 747 751 	%argrw{"r"}
+	compref		$tmp424 n $const6 	%argrw{"wrr"}
+	lt		$tmp425 $tmp424 $const56 	%argrw{"wrr"}
+	neq		$tmp426 $tmp425 $const4 	%argrw{"wrr"}
+	assign		$tmp423 $tmp426 	%argrw{"wr"}
+	neq		$tmp427 $tmp423 $const4 	%argrw{"wrr"}
+	assign		$tmp421 $tmp427 	%argrw{"wr"}
+	neq		$tmp428 $tmp421 $const4 	%argrw{"wrr"}
+	if		$tmp428 755 758 	%argrw{"r"}
+	lt		$tmp429 z $const66 	%argrw{"wrr"}
+	neq		$tmp430 $tmp429 $const4 	%argrw{"wrr"}
+	assign		$tmp428 $tmp430 	%argrw{"wr"}
+	assign		___389_face $tmp428 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:123
+#             if (face || ear) {
+	gt		$tmp431 ax $const121 	%line{123} %argrw{"wrr"}
+	neq		$tmp432 $tmp431 $const4 	%argrw{"wrr"}
+	if		$tmp432 765 765 	%argrw{"r"}
+	lt		$tmp433 z $const20 	%argrw{"wrr"}
+	neq		$tmp434 $tmp433 $const4 	%argrw{"wrr"}
+	assign		$tmp432 $tmp434 	%argrw{"wr"}
+	neq		$tmp435 $tmp432 $const4 	%argrw{"wrr"}
+	if		$tmp435 770 770 	%argrw{"r"}
+	gt		$tmp436 z $const122 	%argrw{"wrr"}
+	neq		$tmp437 $tmp436 $const4 	%argrw{"wrr"}
+	assign		$tmp435 $tmp437 	%argrw{"wr"}
+	neq		$tmp438 $tmp435 $const4 	%argrw{"wrr"}
+	if		$tmp438 775 775 	%argrw{"r"}
+	gt		$tmp439 yr $const123 	%argrw{"wrr"}
+	neq		$tmp440 $tmp439 $const4 	%argrw{"wrr"}
+	assign		$tmp438 $tmp440 	%argrw{"wr"}
+	neq		$tmp441 $tmp438 $const4 	%argrw{"wrr"}
+	if		$tmp441 780 780 	%argrw{"r"}
+	lt		$tmp442 yr $const124 	%argrw{"wrr"}
+	neq		$tmp443 $tmp442 $const4 	%argrw{"wrr"}
+	assign		$tmp441 $tmp443 	%argrw{"wr"}
+	assign		___389_ear $tmp441 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:124
+#                 Col = SKIN;
+	neq		$tmp444 ___389_face $const4 	%line{124} %argrw{"wrr"}
+	if		$tmp444 783 785 	%argrw{"r"}
+	neq		$tmp445 ___389_ear $const4 	%argrw{"wrr"}
+	assign		$tmp444 $tmp445 	%argrw{"wr"}
+	if		$tmp444 977 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:125
+#                 if (yr < -0.05 && n[1] < -0.15) {
+	assign		Col SKIN 	%line{125} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:126
+#                     float ck = min(hypot(xr - 0.115, z - 0.488), hypot(xr + 0.115, z - 0.488));
+	lt		$tmp446 yr $const125 	%line{126} %argrw{"wrr"}
+	neq		$tmp447 $tmp446 $const4 	%argrw{"wrr"}
+	if		$tmp447 794 794 	%argrw{"r"}
+	compref		$tmp448 n $const5 	%argrw{"wrr"}
+	lt		$tmp449 $tmp448 $const126 	%argrw{"wrr"}
+	neq		$tmp450 $tmp449 $const4 	%argrw{"wrr"}
+	assign		$tmp447 $tmp450 	%argrw{"wr"}
+	if		$tmp447 977 977 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:127
+#                     Col = mix(Col, color(0.97, 0.45, 0.42), 0.55 * (1.0 - smoothstep(0.010, 0.040, ck)));  // cheeks
+	sub		$tmp452 xr $const127 	%line{127} %argrw{"wrr"}
+	sub		$tmp453 z $const128 	%argrw{"wrr"}
+	functioncall	$const7 802 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:101
+# float hypot (float a, float b) { return sqrt (a*a + b*b); }
+	mul		$tmp454 $tmp452 $tmp452 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{101} %argrw{"wrr"}
+	mul		$tmp455 $tmp453 $tmp453 	%argrw{"wrr"}
+	add		$tmp456 $tmp454 $tmp455 	%argrw{"wrr"}
+	sqrt		$tmp451 $tmp456 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:127
+#                     Col = mix(Col, color(0.97, 0.45, 0.42), 0.55 * (1.0 - smoothstep(0.010, 0.040, ck)));  // cheeks
+	add		$tmp458 xr $const127 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{127} %argrw{"wrr"}
+	sub		$tmp459 z $const128 	%argrw{"wrr"}
+	functioncall	$const7 809 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:101
+# float hypot (float a, float b) { return sqrt (a*a + b*b); }
+	mul		$tmp460 $tmp458 $tmp458 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{101} %argrw{"wrr"}
+	mul		$tmp461 $tmp459 $tmp459 	%argrw{"wrr"}
+	add		$tmp462 $tmp460 $tmp461 	%argrw{"wrr"}
+	sqrt		$tmp457 $tmp462 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:127
+#                     Col = mix(Col, color(0.97, 0.45, 0.42), 0.55 * (1.0 - smoothstep(0.010, 0.040, ck)));  // cheeks
+	min		___391_ck $tmp451 $tmp457 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{127} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:128
+#                     for (int i = -1; i <= 1; i += 2) {                                                    // eyes
+	smoothstep	$tmp464 $const130 $const131 ___391_ck 	%line{128} %argrw{"wrrr"}
+	sub		$tmp465 $const26 $tmp464 	%argrw{"wrr"}
+	mul		$tmp466 $const56 $tmp465 	%argrw{"wrr"}
+	mix		Col Col $const129 $tmp466 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:129
+#                         float ex = xr - i * 0.094, ez = z - 0.556;
+	for		$tmp468 816 818 910 911 	%line{129} %argrw{"r"}
+	assign		___392_i $const132 	%argrw{"wr"}
+	le		$tmp467 ___392_i $const5 	%argrw{"wrr"}
+	neq		$tmp468 $tmp467 $const4 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:130
+#                         if (ell(ex, ez, 0.036, 0.042) < 1.0) Col = color(0.98, 0.98, 0.97);
+	assign		$tmp470 ___392_i 	%line{130} %argrw{"wr"}
+	mul		$tmp469 $tmp470 $const133 	%argrw{"wrr"}
+	sub		___393_ex xr $tmp469 	%argrw{"wrr"}
+	sub		___393_ez z $const134 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:131
+#                         if (ell(ex, ez + 0.004, 0.026, 0.033) < 1.0) Col = color(0.36, 0.20, 0.08);
+	functioncall	$const135 830 	%line{131} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:8
+# 
+	mul		$tmp472 ___393_ex ___393_ex 	%line{8} %argrw{"wrr"}
+	mul		$tmp473 $const74 $const74 	%argrw{"wrr"}
+	div		$tmp474 $tmp472 $tmp473 	%argrw{"wrr"}
+	mul		$tmp475 ___393_ez ___393_ez 	%argrw{"wrr"}
+	mul		$tmp476 $const68 $const68 	%argrw{"wrr"}
+	div		$tmp477 $tmp475 $tmp476 	%argrw{"wrr"}
+	add		$tmp471 $tmp474 $tmp477 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:131
+#                         if (ell(ex, ez + 0.004, 0.026, 0.033) < 1.0) Col = color(0.36, 0.20, 0.08);
+	lt		$tmp478 $tmp471 $const26 	%line{131} %argrw{"wrr"}
+	if		$tmp478 833 833 	%argrw{"r"}
+	assign		Col $const136 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:132
+#                         if (ell(ex, ez + 0.004, 0.017, 0.022) < 1.0) Col = color(0.04, 0.03, 0.02);
+	add		$tmp480 ___393_ez $const137 	%line{132} %argrw{"wrr"}
+	functioncall	$const135 842 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:8
+# 
+	mul		$tmp481 ___393_ex ___393_ex 	%line{8} %argrw{"wrr"}
+	mul		$tmp482 $const104 $const104 	%argrw{"wrr"}
+	div		$tmp483 $tmp481 $tmp482 	%argrw{"wrr"}
+	mul		$tmp484 $tmp480 $tmp480 	%argrw{"wrr"}
+	mul		$tmp485 $const138 $const138 	%argrw{"wrr"}
+	div		$tmp486 $tmp484 $tmp485 	%argrw{"wrr"}
+	add		$tmp479 $tmp483 $tmp486 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:132
+#                         if (ell(ex, ez + 0.004, 0.017, 0.022) < 1.0) Col = color(0.04, 0.03, 0.02);
+	lt		$tmp487 $tmp479 $const26 	%line{132} %argrw{"wrr"}
+	if		$tmp487 845 845 	%argrw{"r"}
+	assign		Col $const139 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:133
+#                         if (hypot(ex - 0.009, ez - 0.012) < 0.008) Col = color(1, 1, 1);
+	add		$tmp489 ___393_ez $const137 	%line{133} %argrw{"wrr"}
+	functioncall	$const135 854 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:8
+# 
+	mul		$tmp490 ___393_ex ___393_ex 	%line{8} %argrw{"wrr"}
+	mul		$tmp491 $const140 $const140 	%argrw{"wrr"}
+	div		$tmp492 $tmp490 $tmp491 	%argrw{"wrr"}
+	mul		$tmp493 $tmp489 $tmp489 	%argrw{"wrr"}
+	mul		$tmp494 $const141 $const141 	%argrw{"wrr"}
+	div		$tmp495 $tmp493 $tmp494 	%argrw{"wrr"}
+	add		$tmp488 $tmp492 $tmp495 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:133
+#                         if (hypot(ex - 0.009, ez - 0.012) < 0.008) Col = color(1, 1, 1);
+	lt		$tmp496 $tmp488 $const26 	%line{133} %argrw{"wrr"}
+	if		$tmp496 857 857 	%argrw{"r"}
+	assign		Col $const142 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:134
+#                         if (ell(ex, ez, 0.036, 0.042) > 1.0 && ell(ex, ez, 0.041, 0.047) < 1.0 && ez > -0.01)
+	sub		$tmp498 ___393_ex $const143 	%line{134} %argrw{"wrr"}
+	sub		$tmp499 ___393_ez $const144 	%argrw{"wrr"}
+	functioncall	$const7 864 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:101
+# float hypot (float a, float b) { return sqrt (a*a + b*b); }
+	mul		$tmp500 $tmp498 $tmp498 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{101} %argrw{"wrr"}
+	mul		$tmp501 $tmp499 $tmp499 	%argrw{"wrr"}
+	add		$tmp502 $tmp500 $tmp501 	%argrw{"wrr"}
+	sqrt		$tmp497 $tmp502 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:134
+#                         if (ell(ex, ez, 0.036, 0.042) > 1.0 && ell(ex, ez, 0.041, 0.047) < 1.0 && ez > -0.01)
+	lt		$tmp503 $tmp497 $const145 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{134} %argrw{"wrr"}
+	if		$tmp503 867 867 	%argrw{"r"}
+	assign		Col $const146 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:135
+#                             Col = color(0.10, 0.05, 0.03);  // upper lash line
+	functioncall	$const135 875 	%line{135} %argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:8
+# 
+	mul		$tmp505 ___393_ex ___393_ex 	%line{8} %argrw{"wrr"}
+	mul		$tmp506 $const74 $const74 	%argrw{"wrr"}
+	div		$tmp507 $tmp505 $tmp506 	%argrw{"wrr"}
+	mul		$tmp508 ___393_ez ___393_ez 	%argrw{"wrr"}
+	mul		$tmp509 $const68 $const68 	%argrw{"wrr"}
+	div		$tmp510 $tmp508 $tmp509 	%argrw{"wrr"}
+	add		$tmp504 $tmp507 $tmp510 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:135
+#                             Col = color(0.10, 0.05, 0.03);  // upper lash line
+	gt		$tmp511 $tmp504 $const26 	%line{135} %argrw{"wrr"}
+	neq		$tmp512 $tmp511 $const4 	%argrw{"wrr"}
+	if		$tmp512 889 889 	%argrw{"r"}
+	functioncall	$const135 886 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:8
+# 
+	mul		$tmp514 ___393_ex ___393_ex 	%line{8} %argrw{"wrr"}
+	mul		$tmp515 $const147 $const147 	%argrw{"wrr"}
+	div		$tmp516 $tmp514 $tmp515 	%argrw{"wrr"}
+	mul		$tmp517 ___393_ez ___393_ez 	%argrw{"wrr"}
+	mul		$tmp518 $const148 $const148 	%argrw{"wrr"}
+	div		$tmp519 $tmp517 $tmp518 	%argrw{"wrr"}
+	add		$tmp513 $tmp516 $tmp519 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:135
+#                             Col = color(0.10, 0.05, 0.03);  // upper lash line
+	lt		$tmp520 $tmp513 $const26 	%line{135} %argrw{"wrr"}
+	neq		$tmp521 $tmp520 $const4 	%argrw{"wrr"}
+	assign		$tmp512 $tmp521 	%argrw{"wr"}
+	neq		$tmp522 $tmp512 $const4 	%argrw{"wrr"}
+	if		$tmp522 894 894 	%argrw{"r"}
+	gt		$tmp523 ___393_ez $const149 	%argrw{"wrr"}
+	neq		$tmp524 $tmp523 $const4 	%argrw{"wrr"}
+	assign		$tmp522 $tmp524 	%argrw{"wr"}
+	if		$tmp522 896 896 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:136
+#                         float bz = 0.602 - 6.0 * ex * ex;  // eyebrows
+	assign		Col $const150 	%line{136} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:137
+#                         if (fabs(ex) < 0.038 && fabs(z - bz) < 0.0065) Col = HAIR;
+	mul		$tmp525 $const152 ___393_ex 	%line{137} %argrw{"wrr"}
+	mul		$tmp526 $tmp525 ___393_ex 	%argrw{"wrr"}
+	sub		___393_bz $const151 $tmp526 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:138
+#                     }
+	fabs		$tmp527 ___393_ex 	%line{138} %argrw{"wr"}
+	lt		$tmp528 $tmp527 $const153 	%argrw{"wrr"}
+	neq		$tmp529 $tmp528 $const4 	%argrw{"wrr"}
+	if		$tmp529 908 908 	%argrw{"r"}
+	sub		$tmp531 z ___393_bz 	%argrw{"wrr"}
+	fabs		$tmp530 $tmp531 	%argrw{"wr"}
+	lt		$tmp532 $tmp530 $const154 	%argrw{"wrr"}
+	neq		$tmp533 $tmp532 $const4 	%argrw{"wrr"}
+	assign		$tmp529 $tmp533 	%argrw{"wr"}
+	if		$tmp529 910 910 	%argrw{"r"}
+	assign		Col HAIR 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:129
+#                         float ex = xr - i * 0.094, ez = z - 0.556;
+	add		___392_i ___392_i $const6 	%line{129} %argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:140
+#                     if (z < zt + 0.003 && z > zb - 0.003 && fabs(xr) < 0.047) Col = color(0.40, 0.08, 0.08);
+	mul		$tmp534 $const109 xr 	%line{140} %argrw{"wrr"}
+	mul		$tmp535 $tmp534 xr 	%argrw{"wrr"}
+	add		___391_zt $const155 $tmp535 	%argrw{"wrr"}
+	mul		$tmp536 $const157 xr 	%argrw{"wrr"}
+	mul		$tmp537 $tmp536 xr 	%argrw{"wrr"}
+	add		___391_zb $const156 $tmp537 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:141
+#                     if (z < zt && z > zb) {
+	add		$tmp538 ___391_zt $const158 	%line{141} %argrw{"wrr"}
+	lt		$tmp539 z $tmp538 	%argrw{"wrr"}
+	neq		$tmp540 $tmp539 $const4 	%argrw{"wrr"}
+	if		$tmp540 925 925 	%argrw{"r"}
+	sub		$tmp541 ___391_zb $const158 	%argrw{"wrr"}
+	gt		$tmp542 z $tmp541 	%argrw{"wrr"}
+	neq		$tmp543 $tmp542 $const4 	%argrw{"wrr"}
+	assign		$tmp540 $tmp543 	%argrw{"wr"}
+	neq		$tmp544 $tmp540 $const4 	%argrw{"wrr"}
+	if		$tmp544 931 931 	%argrw{"r"}
+	fabs		$tmp545 xr 	%argrw{"wr"}
+	lt		$tmp546 $tmp545 $const148 	%argrw{"wrr"}
+	neq		$tmp547 $tmp546 $const4 	%argrw{"wrr"}
+	assign		$tmp544 $tmp547 	%argrw{"wr"}
+	if		$tmp544 933 933 	%argrw{"r"}
+	assign		Col $const159 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:142
+#                         Col = color(0.55, 0.12, 0.12);
+	lt		$tmp548 z ___391_zt 	%line{142} %argrw{"wrr"}
+	neq		$tmp549 $tmp548 $const4 	%argrw{"wrr"}
+	if		$tmp549 939 939 	%argrw{"r"}
+	gt		$tmp550 z ___391_zb 	%argrw{"wrr"}
+	neq		$tmp551 $tmp550 $const4 	%argrw{"wrr"}
+	assign		$tmp549 $tmp551 	%argrw{"wr"}
+	if		$tmp549 955 955 	%argrw{"r"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:143
+#                         if (z < zb + 0.008 && fabs(xr) < 0.022) Col = color(0.93, 0.48, 0.48);  // tongue
+	assign		Col $const160 	%line{143} %argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:144
+#                         if (z > zt - 0.006) Col = color(0.98, 0.97, 0.94);                     // teeth
+	add		$tmp552 ___391_zb $const145 	%line{144} %argrw{"wrr"}
+	lt		$tmp553 z $tmp552 	%argrw{"wrr"}
+	neq		$tmp554 $tmp553 $const4 	%argrw{"wrr"}
+	if		$tmp554 949 949 	%argrw{"r"}
+	fabs		$tmp555 xr 	%argrw{"wr"}
+	lt		$tmp556 $tmp555 $const141 	%argrw{"wrr"}
+	neq		$tmp557 $tmp556 $const4 	%argrw{"wrr"}
+	assign		$tmp554 $tmp557 	%argrw{"wr"}
+	if		$tmp554 951 951 	%argrw{"r"}
+	assign		Col $const161 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:145
+#                     }
+	sub		$tmp558 ___391_zt $const162 	%line{145} %argrw{"wrr"}
+	gt		$tmp559 z $tmp558 	%argrw{"wrr"}
+	if		$tmp559 955 955 	%argrw{"r"}
+	assign		Col $const163 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:147
+#                         float fx = 0.060 + 0.018 * k, fz = 0.508 - 0.006 * (k % 2);
+	for		$tmp561 957 959 976 977 	%line{147} %argrw{"r"}
+	assign		___395_k $const4 	%argrw{"wr"}
+	lt		$tmp560 ___395_k $const164 	%argrw{"wrr"}
+	neq		$tmp561 $tmp560 $const4 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:148
+#                         if (hypot(ax - fx, z - fz) < 0.0045) Col = mix(Col, color(0.70, 0.40, 0.25), 0.75);
+	assign		$tmp563 ___395_k 	%line{148} %argrw{"wr"}
+	mul		$tmp562 $const166 $tmp563 	%argrw{"wrr"}
+	add		___396_fx $const165 $tmp562 	%argrw{"wrr"}
+	mod		$tmp564 ___395_k $const6 	%argrw{"wrr"}
+	assign		$tmp566 $tmp564 	%argrw{"wr"}
+	mul		$tmp565 $const162 $tmp566 	%argrw{"wrr"}
+	sub		___396_fz $const167 $tmp565 	%argrw{"wrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:149
+#                     }
+	sub		$tmp568 ax ___396_fx 	%line{149} %argrw{"wrr"}
+	sub		$tmp569 z ___396_fz 	%argrw{"wrr"}
+	functioncall	$const7 973 	%argrw{"r"}
+# C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h:101
+# float hypot (float a, float b) { return sqrt (a*a + b*b); }
+	mul		$tmp570 $tmp568 $tmp568 	%filename{"C:\\\\Program Files\\\\Blender Foundation\\\\Blender 5.2\\\\5.2\\\\scripts\\\\addons_core\\\\cycles\\\\shader\\stdosl.h"} %line{101} %argrw{"wrr"}
+	mul		$tmp571 $tmp569 $tmp569 	%argrw{"wrr"}
+	add		$tmp572 $tmp570 $tmp571 	%argrw{"wrr"}
+	sqrt		$tmp567 $tmp572 	%argrw{"wr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:149
+#                     }
+	lt		$tmp573 $tmp567 $const168 	%filename{"C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl"} %line{149} %argrw{"wrr"}
+	if		$tmp573 976 976 	%argrw{"r"}
+	mix		Col Col $const169 $const170 	%argrw{"wrrr"}
+# C:\\Users\\MSI\\Desktop\\my files\\maha\\formulaire event\\abcdrybasin-events\\tools\\kids\\kid_paint.osl:147
+#                         float fx = 0.060 + 0.018 * k, fz = 0.508 - 0.006 * (k % 2);
+	add		___395_k ___395_k $const5 	%line{147} %argrw{"wrr"}
+	end
