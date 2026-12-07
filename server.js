@@ -10,7 +10,11 @@ const path = require('path');
 const PORT = process.env.PORT || 3000;
 // Bind IPv4 explicitly: on Windows an IPv6 listener can silently coexist with another app's IPv4 listener on the same port
 const HOST = process.env.HOST || '0.0.0.0';
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+// Vercel's project filesystem is read-only and does not include the ignored local data folders.
+// Use its writable scratch directory there; local runs continue using ./data by default.
+const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL
+  ? path.join('/tmp', 'abcdrybasin-events')
+  : path.join(__dirname, 'data'));
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const SEED_FILE = path.join(__dirname, 'data', 'seed.json');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
